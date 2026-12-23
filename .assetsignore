@@ -1,0 +1,7 @@
+.git
+screenshots
+*.md
+*.zip
+wrangler.toml
+.assetsignore
+.gitignore
