@@ -40,3 +40,8 @@ Browser (Playwright Chromium, desktop1280 + mobile375): 80 pass / 0 fail, consol
 - Deep indigo "Indigo Night" palette applied, dark default, light toggle; see COLOR-PLAN.md.
 - Headless Chromium: 6 pages x desktop1280/mobile375 dark-default -> light -> dark toggle, overflow 0, console errors 0: 12/12 PASS. Unit re-check: 2027 holidays 17 + 3/22 substitute + 5 rokuyo samples: PASS (total 13/13).
 - Screenshots refreshed: screenshots/index-desktop-dark.png, index-mobile-dark.png.
+
+## Fix batch tests (23 Dec 2026)
+Unit/static: 49 pass / 0 fail — holidays17, rokuyo sample, kyureki label, moonEvents 24–26 both types, businessDays Jan2027=19, 天赦日=6, share LINE/X hrefs, all new files exist, sitemap 10 URLs, robots Sitemap line, 10 pages canonical+OG+JSON-LD+skip-link+nav10, no .html nav links, no 大安 title.
+Browser (Playwright Chromium, local clean-URL server): 37 pass / 0 fail — 10 pages desktop1280 + mobile375 overflow 0 all, screenshots refreshed (20 files), 吉日 default visible, 旧暦 toggle, detail share x2, nav tap height 44px measured, monthly A3 landscape+2ヶ月+large-font+B5 @page verified, countdown/moon(>=24 rows)/kichijitsu stack/days(364日・+100日)/age 厄年・七五三, custom 404 status+heading, SW activated + offline reload home PASS, console/page errors 0 (excluding intentional 404 resource fetch in test).
+Found+fixed during sweep: age.html missing </script> before 厄年 script; holidays mobile overflow from long subscription URL (code word-break).

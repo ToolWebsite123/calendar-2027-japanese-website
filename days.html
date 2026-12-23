@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日数計算・日付計算（営業日対応）｜こよみカレンダー</title><meta name="description" content="2つの日付の間の日数、○日後・○日前、祝日を除いた営業日を計算できます。">
+<link rel="canonical" href="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/days">
+<meta property="og:type" content="website"><meta property="og:site_name" content="こよみカレンダー"><meta property="og:title" content="日数計算・日付計算（営業日対応）｜こよみカレンダー"><meta property="og:description" content="2つの日付の間の日数、○日後・○日前、祝日を除いた営業日を計算できます。"><meta property="og:url" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/days"><meta property="og:image" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/assets/og.png"><meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="日数計算・日付計算（営業日対応）｜こよみカレンダー"><meta name="twitter:description" content="2つの日付の間の日数、○日後・○日前、祝日を除いた営業日を計算できます。"><meta name="twitter:image" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/assets/og.png">
+<meta name="theme-color" content="#0A0E24"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "日数計算・日付計算（営業日対応）｜こよみカレンダー", "description": "2つの日付の間の日数、○日後・○日前、祝日を除いた営業日を計算できます。", "url": "https://calendar-2027-japanese-website.morecodetranslator.workers.dev/days", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "こよみカレンダー", "url": "https://calendar-2027-japanese-website.morecodetranslator.workers.dev/"}}</script>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("cal-theme")==="light"?"light":"dark";</script>
+</head><body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site"><div class="wrap nav"><a class="logo" href="./">こよみ<span>カレンダー</span></a><a class="item" href="./">ホーム</a><a class="item" href="rokuyo">六曜</a><a class="item" href="holidays">祝日</a><a class="item" href="monthly">月間印刷</a><a class="item" href="age">年齢早見表</a><a class="item" href="era">元号変換</a><a class="item" href="countdown">カウントダウン</a><a class="item" href="moon">満月・新月</a><a class="item" href="kichijitsu">吉日</a><a class="item" href="days" aria-current=page>日数計算</a><button type="button" data-theme-toggle aria-label="表示テーマ切替">🌙 ダーク</button></div></header>
+<main class="wrap" id="main">
+<h1>日数計算・日付計算</h1><p class="lead">日付と日付の間の日数や、○日後の日付をすぐに計算できます。</p>
+<section class="detail"><h2>2つの日付の間は何日？</h2>
+<div class="toolbar"><div class="group"><label for="fromD">開始日</label><input id="fromD" type="date" value="2027-01-01"></div>
+<div class="group"><label for="toD">終了日</label><input id="toD" type="date" value="2027-12-31"></div>
+<button id="swapBtn" type="button">⇅ 入れ替え</button>
+<button id="calc1" type="button" class="primary">計算する</button></div>
+<div id="res1" aria-live="polite"></div></section>
+<section class="detail"><h2>○日後・○日前はいつ？</h2>
+<div class="toolbar"><div class="group"><label for="baseD">基準日</label><input id="baseD" type="date"></div>
+<div class="group"><label for="plusN">日数</label><input id="plusN" type="number" value="100" min="-100000" max="100000"></div>
+<button id="calc2" type="button" class="primary">計算する</button></div>
+<div id="res2" aria-live="polite"></div></section>
+<section class="detail"><h2>営業日で○日後はいつ？</h2>
+<div class="toolbar"><div class="group"><label for="bizBase">基準日</label><input id="bizBase" type="date"></div>
+<div class="group"><label for="bizN">営業日数</label><input id="bizN" type="number" value="5" min="-10000" max="10000"></div>
+<button id="calc3" type="button" class="primary">計算する</button></div>
+<div id="res3" aria-live="polite"></div>
+<p>※営業日は土日と国民の祝日・振替休日・国民の休日を除いて数えます（2026〜2028年の祝日データを使用）。会社の休日とは異なる場合があります。</p></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>祝日データの出典：内閣府「国民の祝日について」、春分・秋分の日は国立天文台「暦要項」に基づく日付を使用しています。六曜は旧暦から計算しています。月齢・満月・新月は概算です。</p>
+<p>運営者：[運営者名]　お問い合わせ：[連絡先]　※公開前に正式な情報を入れてください。</p>
+<p><a href="./">ホーム</a> ・ <a href="rokuyo">六曜</a> ・ <a href="holidays">祝日</a> ・ <a href="monthly">月間印刷</a> ・ <a href="age">年齢早見表</a> ・ <a href="era">元号変換</a> ・ <a href="countdown">カウントダウン</a> ・ <a href="moon">満月・新月</a> ・ <a href="kichijitsu">吉日</a> ・ <a href="days">日数計算</a></p>
+</div></footer>
+<script src="assets/common.js"></script><script>const $=id=>document.getElementById(id);
+function parseD(v){if(!v)return null;const[y,m,d]=v.split("-").map(Number);const dt=new Date(y,m-1,d);return isNaN(dt)?null:dt;}
+function fmt(dt){return dt.getFullYear()+"年"+(dt.getMonth()+1)+"月"+dt.getDate()+"日（"+WD[dt.getDay()]+"）";}
+function info(dt){const hn=holidays(dt.getFullYear()).get(key(dt.getFullYear(),dt.getMonth()+1,dt.getDate()));
+ return fmt(dt)+"　"+eraOfDate(dt.getFullYear(),dt.getMonth()+1,dt.getDate())+"　六曜："+rokuyo(dt.getFullYear(),dt.getMonth()+1,dt.getDate())+(hn?"　祝日："+hn:"");}
+const today=new Date();const tk=key(today.getFullYear(),today.getMonth()+1,today.getDate());
+$("baseD").value=tk;$("bizBase").value=tk;
+function calc1(){const a=parseD($("fromD").value),b=parseD($("toD").value);
+ if(!a||!b){$("res1").innerHTML="<p>日付を入力してください。</p>";return;}
+ const diff=Math.round((b-a)/86400000);
+ const biz=businessDays(a,b);
+ $("res1").innerHTML="<p class='count-big' style='font-size:1.8rem'>"+Math.abs(diff)+" 日間</p><p>"+fmt(a)+" から "+fmt(b)+" までは <strong>"+diff+" 日</strong>（両端を含むと "+(Math.abs(diff)+1)+" 日）です。</p>"
+ +"<p>土日・祝日を除いた営業日は <strong>"+Math.abs(biz)+" 日</strong> です（開始日・終了日を含みます）。</p>"
+ +shareHtml(fmt(a)+"から"+fmt(b)+"までは"+Math.abs(diff)+"日間｜こよみカレンダー 日数計算");}
+function calc2(){const a=parseD($("baseD").value),n=parseInt($("plusN").value,10);
+ if(!a||isNaN(n)){$("res2").innerHTML="<p>基準日と日数を入力してください。</p>";return;}
+ const r=new Date(a.getFullYear(),a.getMonth(),a.getDate()+n);
+ $("res2").innerHTML="<p>"+fmt(a)+" の <strong>"+Math.abs(n)+" 日"+(n>=0?"後":"前")+"</strong> は</p><p class='count-big' style='font-size:1.8rem'>"+info(r)+"</p>";}
+function calc3(){const a=parseD($("bizBase").value),n=parseInt($("bizN").value,10);
+ if(!a||isNaN(n)){$("res3").innerHTML="<p>基準日と営業日数を入力してください。</p>";return;}
+ let cur=new Date(a),left=Math.abs(n);const step=n>=0?1:-1;
+ while(left>0){cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+step);if(!isOffDay(cur))left--;}
+ $("res3").innerHTML="<p>"+fmt(a)+" から <strong>"+Math.abs(n)+" 営業日"+(n>=0?"後":"前")+"</strong> は</p><p class='count-big' style='font-size:1.8rem'>"+info(cur)+"</p>";}
+$("calc1").onclick=calc1;$("calc2").onclick=calc2;$("calc3").onclick=calc3;
+$("swapBtn").onclick=()=>{const t=$("fromD").value;$("fromD").value=$("toD").value;$("toD").value=t;calc1();};
+calc1();calc2();calc3();</script></body></html>

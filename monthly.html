@@ -1,11 +1,17 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>月間カレンダー印刷（A4）｜こよみカレンダー</title><meta name="description" content="A4に大きく印刷できる月間カレンダー。メモ欄・六曜・祝日の表示切替、PDF保存対応。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23b03a2e'/%3E%3Crect y='26' width='100' height='74' fill='white'/%3E%3Ctext x='50' y='78' font-size='44' text-anchor='middle' fill='%231d2430' font-family='sans-serif' font-weight='bold'%3E27%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/monthly">
+<meta property="og:type" content="website"><meta property="og:site_name" content="こよみカレンダー"><meta property="og:title" content="月間カレンダー印刷（A4・A3・B5）｜こよみカレンダー"><meta property="og:description" content="A4・A3・B5に大きく印刷できる月間カレンダー。メモ欄・六曜・祝日の表示切替、2ヶ月表示、PDF保存対応。"><meta property="og:url" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/monthly"><meta property="og:image" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/assets/og.png"><meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="月間カレンダー印刷（A4・A3・B5）｜こよみカレンダー"><meta name="twitter:description" content="A4・A3・B5に大きく印刷できる月間カレンダー。メモ欄・六曜・祝日の表示切替、2ヶ月表示、PDF保存対応。"><meta name="twitter:image" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/assets/og.png">
+<meta name="theme-color" content="#0A0E24"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "月間カレンダー印刷（A4・A3・B5）｜こよみカレンダー", "description": "A4・A3・B5に大きく印刷できる月間カレンダー。メモ欄・六曜・祝日の表示切替、2ヶ月表示、PDF保存対応。", "url": "https://calendar-2027-japanese-website.morecodetranslator.workers.dev/monthly", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "こよみカレンダー", "url": "https://calendar-2027-japanese-website.morecodetranslator.workers.dev/"}}</script>
+<link rel="stylesheet" href="assets/style.css">
 <script>document.documentElement.dataset.theme=localStorage.getItem("cal-theme")==="light"?"light":"dark";</script>
 </head><body>
-<header class="site"><div class="wrap nav"><a class="logo" href="index.html">こよみ<span>カレンダー</span></a><a class="item" href="index.html">ホーム</a><a class="item" href="rokuyo.html">六曜</a><a class="item" href="holidays.html">祝日</a><a class="item" href="monthly.html" aria-current=page>月間印刷</a><a class="item" href="age.html">年齢早見表</a><a class="item" href="era.html">元号変換</a><button type="button" data-theme-toggle aria-label="表示テーマ切替">🌙 ダーク</button></div></header>
-<main class="wrap">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site"><div class="wrap nav"><a class="logo" href="./">こよみ<span>カレンダー</span></a><a class="item" href="./">ホーム</a><a class="item" href="rokuyo">六曜</a><a class="item" href="holidays">祝日</a><a class="item" href="monthly" aria-current=page>月間印刷</a><a class="item" href="age">年齢早見表</a><a class="item" href="era">元号変換</a><a class="item" href="countdown">カウントダウン</a><a class="item" href="moon">満月・新月</a><a class="item" href="kichijitsu">吉日</a><a class="item" href="days">日数計算</a><button type="button" data-theme-toggle aria-label="表示テーマ切替">🌙 ダーク</button></div></header>
+<main class="wrap" id="main">
 <h1>月間カレンダー印刷</h1>
 <p class="lead">A4用紙に大きく印刷できる月間カレンダーです。メモ欄・六曜・祝日の表示を選べます。</p>
 <div class="toolbar">
@@ -19,6 +25,10 @@
  <button id="tBw" type="button" aria-pressed="false">白黒（モノクロ）</button>
  <button id="tSimple" type="button" aria-pressed="false">シンプル</button>
  <button id="tMoon" type="button" aria-pressed="false">🌕月齢</button></div>
+ <div class="group"><label for="paperSel">用紙</label><select id="paperSel"><option value="A4">A4</option><option value="A3">A3</option><option value="B5">B5</option></select>
+ <label for="orientSel">向き</label><select id="orientSel"><option value="portrait">縦</option><option value="landscape">横</option></select>
+ <label for="layoutSel">表示</label><select id="layoutSel"><option value="1">1ヶ月</option><option value="2">2ヶ月</option></select>
+ <button id="tLarge" type="button" aria-pressed="false">大きな文字</button></div>
  <button id="dlXls" type="button">📗 Excel（.xls）</button>
  <button id="dlSvg" type="button">SVGダウンロード</button>
  <button id="printBtn" type="button" class="primary">🖨 印刷 / PDF保存</button>
@@ -27,18 +37,22 @@
 <p class="no-print">PDFは印刷画面で送信先「PDFに保存」を選んで保存してください（このボタンは印刷画面を開きます）。白黒モードは家庭用プリンターで薄くならないよう、文字を濃く表示します。</p><div id="miniArea"></div>
 </main>
 <footer class="site"><div class="wrap">
-<p>祝日データの出典：内閣府「国民の祝日について」、春分・秋分の日は国立天文台「暦要項」に基づく日付を使用しています。六曜は旧暦から計算しています。</p>
+<p>祝日データの出典：内閣府「国民の祝日について」、春分・秋分の日は国立天文台「暦要項」に基づく日付を使用しています。六曜は旧暦から計算しています。月齢・満月・新月は概算です。</p>
 <p>運営者：[運営者名]　お問い合わせ：[連絡先]　※公開前に正式な情報を入れてください。</p>
-<p><a href="index.html">ホーム</a> ・ <a href="rokuyo.html">六曜カレンダー</a> ・ <a href="holidays.html">祝日一覧</a> ・ <a href="monthly.html">月間印刷</a> ・ <a href="age.html">年齢早見表</a> ・ <a href="era.html">西暦・和暦変換</a></p>
+<p><a href="./">ホーム</a> ・ <a href="rokuyo">六曜</a> ・ <a href="holidays">祝日</a> ・ <a href="monthly">月間印刷</a> ・ <a href="age">年齢早見表</a> ・ <a href="era">元号変換</a> ・ <a href="countdown">カウントダウン</a> ・ <a href="moon">満月・新月</a> ・ <a href="kichijitsu">吉日</a> ・ <a href="days">日数計算</a></p>
 </div></footer>
 <script src="assets/common.js"></script><script>
-let year=2027,month=new Date().getMonth()+1,memo=true,rk=true,hol=true,ws=0,bigMemo=false,mini=false,land=false,bw=false,simple=false,moon=false;const $=id=>document.getElementById(id);
+let year=2027,month=new Date().getMonth()+1,memo=true,rk=true,hol=true,ws=0,bigMemo=false,mini=false,land=false,bw=false,simple=false,moon=false,large=false;const $=id=>document.getElementById(id);
 [2026,2027,2028].forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y+"年";$("yearSel").appendChild(o);});
 for(let m=1;m<=12;m++){const o=document.createElement("option");o.value=m;o.textContent=m+"月";$("monthSel").appendChild(o);}
 function render(){$("title").textContent=year+"年"+month+"月";$("yearSel").value=year;$("monthSel").value=month;
  $("tMemo").setAttribute("aria-pressed",memo);$("tRk").setAttribute("aria-pressed",rk);$("tHol").setAttribute("aria-pressed",hol);
  $("wsSun").setAttribute("aria-pressed",ws===0);$("wsMon").setAttribute("aria-pressed",ws===1);
- $("calArea").innerHTML='<section class="month-card"><h2>'+year+'年'+month+'月（'+eraYear(year)+'）</h2>'+monthTable(year,month,{big:true,memo,showRokuyo:rk,showHoliday:hol,weekStart:ws,bigMemo,showMoon:moon,showKichi:true})+'</section>';
+ const two=$("layoutSel")&&$("layoutSel").value==="2";const nm2=month===12?[year+1,1]:[year,month+1];
+ $("calArea").innerHTML='<div class="'+(two?"two-month":"")+'"><section class="month-card"><h2>'+year+'年'+month+'月（'+eraYear(year)+'）</h2>'+monthTable(year,month,{big:true,memo,showRokuyo:rk,showHoliday:hol,weekStart:ws,bigMemo,showMoon:moon,showKichi:true})+'</section>'
+ +(two?'<section class="month-card"><h2>'+nm2[0]+'年'+nm2[1]+'月</h2>'+monthTable(nm2[0],nm2[1],{big:true,memo,showRokuyo:rk,showHoliday:hol,weekStart:ws,bigMemo,showMoon:moon,showKichi:true})+'</section>':"")+'</div>';
+ document.body.classList.toggle("large-font",large);if($("tLarge"))$("tLarge").setAttribute("aria-pressed",large);
+ applyPaper();
  document.body.classList.toggle("bw",bw);document.body.classList.toggle("simple",simple);document.body.classList.toggle("print-land",land);
  [["tBigMemo",bigMemo],["tMini",mini],["tLand",land],["tBw",bw],["tSimple",simple],["tMoon",moon]].forEach(([id,v])=>$(id).setAttribute("aria-pressed",v));
  if(mini){const pm=month===1?[year-1,12]:[year,month-1],nm=month===12?[year+1,1]:[year,month+1];
@@ -65,5 +79,10 @@ $("dlSvg").onclick=()=>{const hol=holidays(year);const days=new Date(year,month,
   +(hn?'<text x="'+(x+8)+'" y="'+(y+62)+'" font-size="11" fill="#b03a2e">'+hn+'</text>':"");}
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><rect width="100%" height="100%" fill="white"/><text x="10" y="34" font-size="26" font-weight="bold">'+year+'年'+month+'月</text>'+g+'</svg>';
  download("calendar-"+year+"-"+month+".svg",svg,"image/svg+xml");toast("SVGをダウンロードしました");};
+function applyPaper(){let st=document.getElementById("paperStyle");if(!st){st=document.createElement("style");st.id="paperStyle";document.head.appendChild(st);}
+ const paper=$("paperSel")?$("paperSel").value:"A4",ori=$("orientSel")?$("orientSel").value:"portrait";
+ st.textContent="@page{size:"+paper+" "+ori+";margin:10mm}";land=ori==="landscape";document.body.classList.toggle("print-land",land);}
+["paperSel","orientSel","layoutSel"].forEach(id=>{const el=$(id);if(el)el.onchange=()=>{render();toast("印刷設定を変更しました");};});
+$("tLarge").onclick=()=>{large=!large;render();};
 render();
 </script></body></html>

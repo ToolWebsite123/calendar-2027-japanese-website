@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>祝日・連休カウントダウン｜こよみカレンダー</title><meta name="description" content="次の祝日・連休・ゴールデンウィーク・年末年始まであと何日か分かるカウントダウン。">
+<link rel="canonical" href="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/countdown">
+<meta property="og:type" content="website"><meta property="og:site_name" content="こよみカレンダー"><meta property="og:title" content="祝日・連休カウントダウン｜こよみカレンダー"><meta property="og:description" content="次の祝日・連休・ゴールデンウィーク・年末年始まであと何日か分かるカウントダウン。"><meta property="og:url" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/countdown"><meta property="og:image" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/assets/og.png"><meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="祝日・連休カウントダウン｜こよみカレンダー"><meta name="twitter:description" content="次の祝日・連休・ゴールデンウィーク・年末年始まであと何日か分かるカウントダウン。"><meta name="twitter:image" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/assets/og.png">
+<meta name="theme-color" content="#0A0E24"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "祝日・連休カウントダウン｜こよみカレンダー", "description": "次の祝日・連休・ゴールデンウィーク・年末年始まであと何日か分かるカウントダウン。", "url": "https://calendar-2027-japanese-website.morecodetranslator.workers.dev/countdown", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "こよみカレンダー", "url": "https://calendar-2027-japanese-website.morecodetranslator.workers.dev/"}}</script>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("cal-theme")==="light"?"light":"dark";</script>
+</head><body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site"><div class="wrap nav"><a class="logo" href="./">こよみ<span>カレンダー</span></a><a class="item" href="./">ホーム</a><a class="item" href="rokuyo">六曜</a><a class="item" href="holidays">祝日</a><a class="item" href="monthly">月間印刷</a><a class="item" href="age">年齢早見表</a><a class="item" href="era">元号変換</a><a class="item" href="countdown" aria-current=page>カウントダウン</a><a class="item" href="moon">満月・新月</a><a class="item" href="kichijitsu">吉日</a><a class="item" href="days">日数計算</a><button type="button" data-theme-toggle aria-label="表示テーマ切替">🌙 ダーク</button></div></header>
+<main class="wrap" id="main">
+<h1>祝日・連休カウントダウン</h1><p class="lead">次の祝日や連休まで、あと何日かひと目で分かります。</p>
+<div class="toolbar"><div class="group"><label for="yearSel">対象の年</label><select id="yearSel"></select></div>
+<button id="printBtn" type="button" class="primary">🖨 印刷する</button></div>
+<section class="detail" id="nextBox" aria-live="polite"></section>
+<div class="cards" id="cards"></div>
+<h2>連休一覧</h2><div id="renkyu"></div>
+</main>
+<footer class="site"><div class="wrap">
+<p>祝日データの出典：内閣府「国民の祝日について」、春分・秋分の日は国立天文台「暦要項」に基づく日付を使用しています。六曜は旧暦から計算しています。月齢・満月・新月は概算です。</p>
+<p>運営者：[運営者名]　お問い合わせ：[連絡先]　※公開前に正式な情報を入れてください。</p>
+<p><a href="./">ホーム</a> ・ <a href="rokuyo">六曜</a> ・ <a href="holidays">祝日</a> ・ <a href="monthly">月間印刷</a> ・ <a href="age">年齢早見表</a> ・ <a href="era">元号変換</a> ・ <a href="countdown">カウントダウン</a> ・ <a href="moon">満月・新月</a> ・ <a href="kichijitsu">吉日</a> ・ <a href="days">日数計算</a></p>
+</div></footer>
+<script src="assets/common.js"></script><script>let year=new Date().getFullYear();if(year<2026||year>2028)year=2027;const $=id=>document.getElementById(id);
+[2026,2027,2028].forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y+"年";$("yearSel").appendChild(o);});
+function fmt(dt){return dt.getFullYear()+"年"+(dt.getMonth()+1)+"月"+dt.getDate()+"日（"+WD[dt.getDay()]+"）";}
+function daysTo(dt){const t=new Date();t.setHours(0,0,0,0);return Math.round((dt-t)/86400000);}
+function render(){$("yearSel").value=year;const hol=[...holidays(year).entries()].map(([k,n])=>{const[y,m,d]=k.split("-").map(Number);return{dt:new Date(y,m-1,d),n};});
+ const today=new Date();today.setHours(0,0,0,0);
+ const next=hol.find(h=>h.dt>=today)||hol[0];
+ const dd=daysTo(next.dt);
+ $("nextBox").innerHTML="<h2>次の祝日</h2><p class='count-big'>"+(dd===0?"今日です":"あと "+dd+" 日")+"</p><p><strong>"+next.n+"</strong>　"+fmt(next.dt)+"</p>"
+  +shareHtml("次の祝日「"+next.n+"」"+fmt(next.dt)+"まであと"+dd+"日｜こよみカレンダー");
+ const targets=[["元日",new Date(year,0,1)],["ゴールデンウィーク開始（4月29日）",new Date(year,3,29)],
+  ["お盆の目安（8月13日）",new Date(year,7,13)],["年末（12月31日）",new Date(year,11,31)],["翌年の元日",new Date(year+1,0,1)]];
+ $("cards").innerHTML=targets.map(([n,dt])=>{const d=daysTo(dt);return "<section class='card'><h3>"+n+"</h3><p>"+fmt(dt)+"</p><p class='count-big' style='font-size:1.6rem'>"+(d===0?"今日":d>0?"あと "+d+" 日":(-d)+" 日前")+"</p></section>";}).join("");
+ /* 連休: stretches of off days >=3 */
+ let stretches=[],cur=null;
+ for(let dt=new Date(year,0,1);dt.getFullYear()===year;dt=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)){
+  if(isOffDay(dt)){if(!cur)cur={start:new Date(dt),end:new Date(dt)};else cur.end=new Date(dt);}
+  else{if(cur&&Math.round((cur.end-cur.start)/86400000)+1>=3)stretches.push(cur);cur=null;}}
+ if(cur&&Math.round((cur.end-cur.start)/86400000)+1>=3)stretches.push(cur);
+ $("renkyu").innerHTML="<table class='list responsive'><thead><tr><th>連休</th><th>日数</th><th>あと何日</th></tr></thead><tbody>"
+  +stretches.map(s=>{const len=Math.round((s.end-s.start)/86400000)+1;const d=daysTo(s.start);
+   return "<tr><td data-label='連休'>"+fmt(s.start)+" 〜 "+fmt(s.end)+"</td><td data-label='日数'><strong>"+len+"連休</strong></td><td data-label='あと何日'>"+(d>0?"あと "+d+" 日":d===0?"今日から":"終了")+"</td></tr>";}).join("")
+  +"</tbody></table><p>※土日と祝日・振替休日を休みとして数えています。お盆は法律上の祝日ではないため目安です。</p>";}
+$("yearSel").onchange=e=>{year=+e.target.value;render();};
+$("printBtn").onclick=()=>window.print();render();</script></body></html>

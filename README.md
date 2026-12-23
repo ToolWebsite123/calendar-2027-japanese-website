@@ -50,3 +50,15 @@ Not implemented / pending: iCal subscription URL (needs domain+hosting), true PD
 - GitHub repo: https://github.com/ToolWebsite123/calendar-2027-japanese-website
 - Preview (GitHub Pages): https://toolwebsite123.github.io/calendar-2027-japanese-website/
 - Custom domain: not decided/bought yet.
+
+## Fix batch (23 Dec 2026, owner go-ahead; per ANALYSIS-2026-12-23.md)
+Temporary canonical/OG/sitemap base: https://calendar-2027-japanese-website.morecodetranslator.workers.dev (domain-final SEO later; update base on domain decision).
+- Fixes: custom 404.html (noindex, nav back), favicon.ico + icon-192/512.png + og.png (1200x630), nav/buttons/selects/inputs min-height 44px, clean internal links (no .html hops; note: file:// double-click nav no longer resolves clean URLs — use local server/workers), _headers (CSP/security/cache; CSP allows inline scripts/styles as pages use them), 吉日 markers ON by default on home, skip-link, sitemap.xml (10 URLs), own robots.txt with Sitemap line, canonical+OG/Twitter+JSON-LD WebPage on all 10 pages, nav updated on all pages (10 items).
+- Monthly variants: paper A4/A3/B5, orientation 縦/横 (dynamic @page), 1ヶ月/2ヶ月 layout, 大きな文字 large-font toggle (+ existing memo/六曜/祝日/BW/simple/mini).
+- New pages: countdown.html (next holiday/連休/GW/お盆目安/年末 + share), moon.html (満月・新月 list 概算 + iCal + share), kichijitsu.html (天赦日・一粒万倍日・寅の日 filters incl. 重なる日, list, iCal; no 大安 title page), days.html (日数/○日後前/営業日計算 + share).
+- PWA: manifest.webmanifest + sw.js (network-first, precache 10 pages+assets, offline fallback home) — offline reload verified in Chromium.
+- Age: 厄年早見表 (数え年, men 25/42/61, women 19/33/37/61, 前厄/本厄/後厄 birth years) + 七五三対象年 (満年齢+数え年).
+- Share: LINE/X buttons on index date detail, countdown, moon, days.
+- 旧暦 toggle on home (Intl chinese calendar, same source as 六曜; leap month labelled 閏).
+- Static subscription .ics in ics/: holidays-2027 (17), rokuyo-2027 (365), kichijitsu-2027 (89), sekki-2027 (24); subscription URL noted on holidays page (temporary workers.dev URL).
+Skipped per owner scope: content/grouping, legal placeholder invention ([運営者名]/[連絡先] remain), analytics, domain-final SEO/OG per-page images (one shared og.png), 大安 page. Not verified: real Safari/phone, physical print A3/B5, LINE/X share landing (href format only), workers.dev _headers/CSP live (parent deploys).

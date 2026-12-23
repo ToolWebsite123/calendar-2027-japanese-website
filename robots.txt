@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://calendar-2027-japanese-website.morecodetranslator.workers.dev/sitemap.xml

@@ -75,3 +75,20 @@ header.site{background:var(--surface);border-bottom:2px solid var(--accent)}
 td.today{outline:2px solid var(--accent2);outline-offset:-2px}
 td.today .num{text-decoration:underline;text-underline-offset:3px}
 button.primary,.nav a.item[aria-current=page]{background:var(--accent);color:#fff}
+
+/* fix batch: 44px taps, skip-link, share, countdown, print variants */
+.nav a.item,.logo{min-height:44px;display:inline-flex;align-items:center}
+button,.btn,select,input{min-height:44px}
+.btn{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:8px 14px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:12px 18px;z-index:100;border-radius:0 0 12px 0}
+.skip-link:focus{left:0}
+.share-row{display:inline-flex;gap:8px;flex-wrap:wrap;margin-left:8px;vertical-align:middle}
+.kyu{font-size:.62rem;color:var(--muted);display:block}
+.count-big{font-size:clamp(2rem,8vw,3.4rem);font-weight:800;line-height:1.2}
+.two-month{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){.two-month{grid-template-columns:1fr 1fr}}
+body.large-font table.cal td{height:120px}body.large-font .day .num{font-size:1.5rem}
+body.large-font .day .rk,body.large-font .day .hn{font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.share-row,.skip-link{display:none!important}body.large-font table.cal td{height:110px}}
+code{word-break:break-all}img{max-width:100%}

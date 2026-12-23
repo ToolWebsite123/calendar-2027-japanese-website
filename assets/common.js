@@ -27,7 +27,7 @@ function holidays(y){
 function eraYear(y){if(y>=2019)return "令和"+(y-2018)+"年";if(y>=1989)return "平成"+(y-1988)+"年";if(y>=1926)return "昭和"+(y-1925)+"年";return y+"年";}
 function todayKey(){const t=new Date();return key(t.getFullYear(),t.getMonth()+1,t.getDate());}
 function monthTable(y,m,opts){
- opts=Object.assign({weekStart:0,showRokuyo:true,showHoliday:true,big:false,memo:false,filter:null,onDay:null,showMoon:false,showKichi:false,bigMemo:false},opts||{});
+ opts=Object.assign({weekStart:0,showRokuyo:true,showHoliday:true,big:false,memo:false,filter:null,onDay:null,showMoon:false,showKichi:false,bigMemo:false,showKyureki:false},opts||{});
  const hol=holidays(y);const first=new Date(y,m-1,1);const days=new Date(y,m,0).getDate();
  const offset=(first.getDay()-opts.weekStart+7)%7;const heads=[];for(let i=0;i<7;i++)heads.push(WD[(opts.weekStart+i)%7]);
  let h='<table class="cal'+(opts.big?" big-month":"")+'"><thead><tr>'+heads.map((w,i)=>'<th>'+w+'</th>').join("")+"</tr></thead><tbody><tr>";
@@ -35,7 +35,8 @@ function monthTable(y,m,opts){
  for(let d=1;d<=days;d++){const wd=new Date(y,m-1,d).getDay();const k=key(y,m,d);const hn=hol.get(k);const rk=rokuyo(y,m,d);
   const cls=[wd===0?"sun":wd===6?"sat":"",hn?"hol":"",k===todayKey()?"today":"",opts.filter&&rk!==opts.filter?"dim":""].join(" ");
   h+='<td class="'+cls+'" data-date="'+k+'"><button type="button" class="day" data-date="'+k+'" aria-label="'+y+'年'+m+'月'+d+'日"><span class="num">'+d+'</span>'
-   +(opts.showRokuyo?'<span class="rk">'+rk+'</span>':"")
+    +(opts.showRokuyo?'<span class="rk">'+rk+'</span>':"")
+   +(opts.showKyureki&&kyureki(y,m,d)?'<span class="kyu">旧暦'+kyureki(y,m,d).label+'</span>':"")
    +(opts.showHoliday&&hn?'<span class="hn">'+hn+'</span>':"")
    +(opts.showKichi&&kichijitsu(y,m,d).length?'<span class="kichi">★'+kichijitsu(y,m,d).join('・')+'</span>':"")
    +(opts.showMoon&&moonMark(y,m,d)?'<span class="moon">'+moonMark(y,m,d)+'</span>':"")
@@ -126,3 +127,24 @@ function eraOfDate(y,m,d){const t=y*10000+m*100+d;
 function etoOfYear(y){return BRANCHES[((y-4)%12+12)%12];}
 function ageOn(birth,on){let a=on.getFullYear()-birth.getFullYear();const mm=on.getMonth()-birth.getMonth();
  if(mm<0||(mm===0&&on.getDate()<birth.getDate()))a--;return a;}
+
+/* ===== Fix batch 23 Dec 2026: kyureki/share/moon list/days/PWA ===== */
+function kyureki(y,m,d){try{const p=_kyu.formatToParts(new Date(Date.UTC(y,m-1,d,3,0,0)));
+ const moRaw=p.find(x=>x.type==="month").value;const mo=parseInt(moRaw.replace(/\D/g,""),10);
+ const da=parseInt(p.find(x=>x.type==="day").value,10);
+ return{month:mo,day:da,leap:/閏/.test(moRaw),label:(/閏/.test(moRaw)?"閏":"")+mo+"月"+da+"日"};}catch(e){return null;}}
+function shareHtml(text){const u=encodeURIComponent(location.href.split("#")[0]);const t=encodeURIComponent(text);
+ return '<span class="share-row"><a class="btn share-btn" target="_blank" rel="noopener" href="https://social-plugins.line.me/lineit/share?url='+u+'&text='+t+'">LINEでシェア</a>'
+ +'<a class="btn share-btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+t+'&url='+u+'">Xでシェア</a></span>';}
+function moonEvents(y){const out=[];let prev=moonAge(y,1,1);
+ for(let dt=new Date(y,0,2);dt.getFullYear()===y;dt=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)){
+  const a=moonAge(dt.getFullYear(),dt.getMonth()+1,dt.getDate());
+  if(prev<14.77&&a>=14.77)out.push({date:key(y,dt.getMonth()+1,dt.getDate()),type:"満月"});
+  if(a<prev&&prev>28)out.push({date:key(y,dt.getMonth()+1,dt.getDate()),type:"新月"});
+  prev=a;}
+ return out.sort((x,z)=>x.date<z.date?-1:1);}
+function businessDays(from,to){let n=0;const step=from<=to?1:-1;let cur=new Date(from);
+ while(step>0?cur<=to:cur>=to){if(!isOffDay(cur))n+=step;cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+step);}
+ return n;}
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+ window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}

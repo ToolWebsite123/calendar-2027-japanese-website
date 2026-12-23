@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>吉日カレンダー 2027年（天赦日・一粒万倍日・寅の日）｜こよみカレンダー</title><meta name="description" content="天赦日・一粒万倍日・寅の日が重なる日を一覧で確認できる吉日カレンダー。">
+<link rel="canonical" href="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/kichijitsu">
+<meta property="og:type" content="website"><meta property="og:site_name" content="こよみカレンダー"><meta property="og:title" content="吉日カレンダー 2027年（天赦日・一粒万倍日・寅の日）｜こよみカレンダー"><meta property="og:description" content="天赦日・一粒万倍日・寅の日が重なる日を一覧で確認できる吉日カレンダー。"><meta property="og:url" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/kichijitsu"><meta property="og:image" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/assets/og.png"><meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="吉日カレンダー 2027年（天赦日・一粒万倍日・寅の日）｜こよみカレンダー"><meta name="twitter:description" content="天赦日・一粒万倍日・寅の日が重なる日を一覧で確認できる吉日カレンダー。"><meta name="twitter:image" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/assets/og.png">
+<meta name="theme-color" content="#0A0E24"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "吉日カレンダー 2027年（天赦日・一粒万倍日・寅の日）｜こよみカレンダー", "description": "天赦日・一粒万倍日・寅の日が重なる日を一覧で確認できる吉日カレンダー。", "url": "https://calendar-2027-japanese-website.morecodetranslator.workers.dev/kichijitsu", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "こよみカレンダー", "url": "https://calendar-2027-japanese-website.morecodetranslator.workers.dev/"}}</script>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("cal-theme")==="light"?"light":"dark";</script>
+</head><body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site"><div class="wrap nav"><a class="logo" href="./">こよみ<span>カレンダー</span></a><a class="item" href="./">ホーム</a><a class="item" href="rokuyo">六曜</a><a class="item" href="holidays">祝日</a><a class="item" href="monthly">月間印刷</a><a class="item" href="age">年齢早見表</a><a class="item" href="era">元号変換</a><a class="item" href="countdown">カウントダウン</a><a class="item" href="moon">満月・新月</a><a class="item" href="kichijitsu" aria-current=page>吉日</a><a class="item" href="days">日数計算</a><button type="button" data-theme-toggle aria-label="表示テーマ切替">🌙 ダーク</button></div></header>
+<main class="wrap" id="main">
+<h1>吉日カレンダー</h1><p class="lead">天赦日・一粒万倍日・寅の日と六曜をあわせて、日取りの目安を確認できます。</p>
+<div class="toolbar"><div class="group"><button id="prevM" type="button">◀ 前月</button><span class="year-title" id="title"></span><button id="nextM" type="button">翌月 ▶</button></div>
+<div class="group"><select id="yearSel" aria-label="年"></select><select id="monthSel" aria-label="月"></select></div>
+<div class="group"><button id="fAll" type="button" aria-pressed="true">すべて</button><button id="fTensha" type="button" aria-pressed="false">天赦日</button><button id="fIchiryu" type="button" aria-pressed="false">一粒万倍日</button><button id="fTora" type="button" aria-pressed="false">寅の日</button><button id="fStack" type="button" aria-pressed="false">重なる日だけ</button></div>
+<button id="dlIcs" type="button">📅 吉日 iCal（.ics）</button>
+<button id="printBtn" type="button" class="primary">🖨 印刷する</button></div>
+<section class="detail"><h2>吉日の種類</h2>
+<p><strong>天赦日</strong>は「天が万物の罪を赦す日」とされ、年に数回しかない最上の吉日とされます。<strong>一粒万倍日</strong>は「一粒の籾が万倍に実る」日で、新しいことを始めるのに向くとされます。<strong>寅の日</strong>は十二支の寅にあたる日で、金運にまつわる言い伝えがあります。いずれも言い伝え・風習であり、科学的な根拠や法律上の決まりではありません。</p></section>
+<div id="calArea"></div>
+<h2>この月の吉日一覧</h2><div id="listArea"></div>
+</main>
+<footer class="site"><div class="wrap">
+<p>祝日データの出典：内閣府「国民の祝日について」、春分・秋分の日は国立天文台「暦要項」に基づく日付を使用しています。六曜は旧暦から計算しています。月齢・満月・新月は概算です。</p>
+<p>運営者：[運営者名]　お問い合わせ：[連絡先]　※公開前に正式な情報を入れてください。</p>
+<p><a href="./">ホーム</a> ・ <a href="rokuyo">六曜</a> ・ <a href="holidays">祝日</a> ・ <a href="monthly">月間印刷</a> ・ <a href="age">年齢早見表</a> ・ <a href="era">元号変換</a> ・ <a href="countdown">カウントダウン</a> ・ <a href="moon">満月・新月</a> ・ <a href="kichijitsu">吉日</a> ・ <a href="days">日数計算</a></p>
+</div></footer>
+<script src="assets/common.js"></script><script>let year=2027,month=new Date().getMonth()+1,filter="all";const $=id=>document.getElementById(id);
+[2026,2027,2028].forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y+"年";$("yearSel").appendChild(o);});
+for(let m=1;m<=12;m++){const o=document.createElement("option");o.value=m;o.textContent=m+"月";$("monthSel").appendChild(o);}
+function match(kj){if(filter==="all")return kj.length>0;if(filter==="stack")return kj.length>=2;return kj.includes(filter);}
+function render(){$("title").textContent=year+"年"+month+"月";$("yearSel").value=year;$("monthSel").value=month;
+ [["fAll","all"],["fTensha","天赦日"],["fIchiryu","一粒万倍日"],["fTora","寅の日"],["fStack","stack"]].forEach(([id,v])=>$(id).setAttribute("aria-pressed",filter===v));
+ $("calArea").innerHTML='<section class="month-card"><h2>'+year+'年'+month+'月</h2>'+monthTable(year,month,{showKichi:true})+'</section>';
+ const days=new Date(year,month,0).getDate();let rows="";
+ for(let d=1;d<=days;d++){const kj=kichijitsu(year,month,d);if(!match(kj))continue;
+  const rk=rokuyo(year,month,d);const hn=holidays(year).get(key(year,month,d));
+  rows+="<tr><td data-label='日付'>"+month+"月"+d+"日（"+WD[new Date(year,month-1,d).getDay()]+"）</td><td data-label='吉日'>★"+kj.join("・")+(kj.length>=2?" <span class='badge'>重なる日</span>":"")+"</td><td data-label='六曜'>"+rk+"</td><td data-label='祝日'>"+(hn||"")+"</td></tr>";}
+ $("listArea").innerHTML=rows?"<table class='list responsive'><thead><tr><th>日付</th><th>吉日</th><th>六曜</th><th>祝日</th></tr></thead><tbody>"+rows+"</tbody></table>"
+  :"<p>この条件に合う日はこの月にありません。</p>";}
+$("prevM").onclick=()=>{month--;if(month<1){month=12;year=Math.max(2026,year-1);}render();};
+$("nextM").onclick=()=>{month++;if(month>12){month=1;year=Math.min(2028,year+1);}render();};
+$("yearSel").onchange=e=>{year=+e.target.value;render();};$("monthSel").onchange=e=>{month=+e.target.value;render();};
+[["fAll","all"],["fTensha","天赦日"],["fIchiryu","一粒万倍日"],["fTora","寅の日"],["fStack","stack"]].forEach(([id,v])=>{$(id).onclick=()=>{filter=v;render();};});
+$("dlIcs").onclick=()=>{const ev=[];for(let dt=new Date(year,0,1);dt.getFullYear()===year;dt=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)){
+  const kj=kichijitsu(year,dt.getMonth()+1,dt.getDate());if(kj.length)ev.push({date:key(year,dt.getMonth()+1,dt.getDate()),title:"★"+kj.join("・")});}
+ download("kichijitsu-"+year+".ics",icsOf(ev,year+"年 吉日"),"text/calendar;charset=utf-8");toast("iCalをダウンロードしました");};
+$("printBtn").onclick=()=>window.print();render();</script></body></html>
