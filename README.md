@@ -70,5 +70,5 @@ Differentiation research vs benri/happylilac/arachne/teraren/nenrei-hayami/moten
 - overlay.html マイカレンダー: localStorage-only memo/sticker(emoji)/colour per date, month view, iCal (.ics) + CSV import parsed locally (no upload), print, CSV export, clear-all. Privacy note on page.
 - Share+QR: finder + myholidays encode config in URL params, copy-link button, client-side QR (vendored qrcode-generator 1.4.4 MIT by Kazuhiko Arase, assets/qrcode.min.js, no CDN), config restores from URL.
 - family.html 家族カレンダー: editable names (max 5) + contenteditable cells persisted localStorage, 六曜・祝日 column, A4 landscape print.
-- Nav 14 items on all 15 HTML files (incl. 404 absolute links), sitemap 14 URLs, SW cache koyomi-v2 precaches new pages + qrcode lib.
+- Nav 14 items on all 15 HTML files (incl. 404 absolute links), sitemap 14 URLs, SW cache koyomi-v3 precaches new pages + qrcode lib. Asset URLs versioned ?v=3 — bump ?v=N and SW cache name on every JS/CSS change (stale common.js caused blank finder/myholidays live, 23 Dec).
 Skipped per scope: content/grouping, legal placeholders, analytics, embed/widget code, voice read-out, English/home-country overlay, milestone share card (next candidates). Not verified: real Safari/phone, physical print, QR scan with real phone camera (render verified, decode not verified), LINE/X landing.
