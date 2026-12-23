@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>西暦・和暦変換と干支早見表｜こよみカレンダー</title><meta name="description" content="西暦と和暦（令和・平成・昭和・大正・明治）を変換できる無料ツール。干支早見表つき。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23b03a2e'/%3E%3Crect y='26' width='100' height='74' fill='white'/%3E%3Ctext x='50' y='78' font-size='44' text-anchor='middle' fill='%231d2430' font-family='sans-serif' font-weight='bold'%3E27%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("cal-theme")==="light"?"light":"dark";</script>
+</head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html">こよみ<span>カレンダー</span></a><a class="item" href="index.html">ホーム</a><a class="item" href="rokuyo.html">六曜</a><a class="item" href="holidays.html">祝日</a><a class="item" href="monthly.html">月間印刷</a><a class="item" href="age.html" >年齢早見表</a><a class="item" href="era.html" aria-current=page>元号変換</a><button type="button" data-theme-toggle aria-label="表示テーマ切替">🌙 ダーク</button></div></header>
+<main class="wrap">
+<h1>西暦・和暦変換</h1>
+<p class="lead">西暦を和暦に、和暦を西暦に変換できます。干支も一緒に分かります。</p>
+<section class="detail"><h2>日付から変換</h2>
+<div class="toolbar"><div class="group"><label for="dateIn">日付</label><input id="dateIn" type="date" value="2027-01-01">
+<button id="convBtn" type="button" class="primary">変換する</button></div></div>
+<div id="convResult" aria-live="polite"></div></section>
+<section class="detail"><h2>和暦から西暦へ</h2>
+<div class="toolbar"><div class="group">
+<select id="eraSel" aria-label="元号"><option>令和</option><option>平成</option><option>昭和</option><option>大正</option><option>明治</option></select>
+<input id="eraYearIn" type="number" value="9" min="1" max="99" aria-label="和暦の年"><label>年</label>
+<button id="conv2Btn" type="button" class="primary">変換する</button></div></div>
+<div id="conv2Result" aria-live="polite"></div>
+<p>元号の切り替わり：明治45年7月30日から大正、昭和64年1月8日から平成、平成31年5月1日から令和です。切り替わりの年は月日で元号が変わります。</p></section>
+<h2>干支早見表</h2><div id="etoTable"></div>
+</main>
+<footer class="site"><div class="wrap">
+<p>祝日データの出典：内閣府「国民の祝日について」、春分・秋分の日は国立天文台「暦要項」に基づく日付を使用しています。六曜は旧暦から計算しています。</p>
+<p>運営者：[運営者名]　お問い合わせ：[連絡先]　※公開前に正式な情報を入れてください。</p>
+<p><a href="index.html">ホーム</a> ・ <a href="rokuyo.html">六曜カレンダー</a> ・ <a href="holidays.html">祝日一覧</a> ・ <a href="monthly.html">月間印刷</a> ・ <a href="age.html">年齢早見表</a> ・ <a href="era.html">西暦・和暦変換</a></p>
+</div></footer>
+<script src="assets/common.js"></script><script>
+const $=id=>document.getElementById(id);
+const ERA_START={"令和":2018,"平成":1988,"昭和":1925,"大正":1911,"明治":1867};
+function conv(){const v=$("dateIn").value;if(!v){$("convResult").textContent="日付を入力してください。";return;}
+ const[y,m,d]=v.split("-").map(Number);
+ $("convResult").innerHTML="<p><strong>"+y+"年"+m+"月"+d+"日（"+WD[new Date(y,m-1,d).getDay()]+"曜日）</strong> は <strong>"+eraOfDate(y,m,d)+m+"月"+d+"日</strong>、干支は <strong>"+etoOfYear(y)+"年</strong> です。</p>";}
+function conv2(){const era=$("eraSel").value;const n=parseInt($("eraYearIn").value,10);
+ if(!n||n<1){$("conv2Result").textContent="年を入力してください。";return;}
+ const y=ERA_START[era]+n;
+ $("conv2Result").innerHTML="<p><strong>"+era+n+"年</strong> は <strong>西暦"+y+"年</strong>、干支は <strong>"+etoOfYear(y)+"年</strong> です。</p>";}
+$("convBtn").onclick=conv;$("dateIn").addEventListener("change",conv);
+$("conv2Btn").onclick=conv2;$("eraSel").addEventListener("change",conv2);$("eraYearIn").addEventListener("input",conv2);
+(function(){let h='<table class="list responsive"><thead><tr><th>干支</th><th>該当する年（例）</th></tr></thead><tbody>';
+ BRANCHES.forEach(b=>{const years=[];for(let y=2020;y<=2035;y++)if(etoOfYear(y)===b)years.push(y+"年"); 
+  h+='<tr><td data-label="干支"><strong>'+b+'</strong></td><td data-label="年">'+years.join("・")+'</td></tr>';});
+ $("etoTable").innerHTML=h+"</tbody></table>";})();
+conv();conv2();
+</script></body></html>

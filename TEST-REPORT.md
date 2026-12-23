@@ -1,0 +1,42 @@
+# Test Report — Calendar site, 23 Dec 2026
+Method: Node unit tests on assets/common.js + headless Chromium (CDP) driving every page/control at 1280px desktop and 375px mobile, served via python http.server (all 7 files HTTP 200) and file://.
+
+## Unit tests: 16 pass / 0 fail
+- 2027 holiday list exact match, 17 days in order — PASS
+- 2026 国民の休日 9/22, 振替休日 5/6 — PASS
+- 六曜 13 sample dates 2027 vs benri.com — PASS (list in README)
+
+## Browser tests: 36 pass / 0 fail, console errors 0
+Index: title, 12 month cards, holiday names in cells, 六曜 shown, date click detail (元日/仏滅), copy button, month view, next month, Monday-start, 六曜 hide/show, year nav 2028, today button, dark toggle, mobile no h-overflow — all PASS
+Rokuyo: monthly counts, 6 meaning cards, 大安 filter dims others, next month, mobile no h-overflow — PASS
+Holidays: 17 rows, 合計17日, next-holiday countdown, 連休 shown, 2028 switch, mobile no h-overflow — PASS
+Monthly: memo lines, memo/六曜 toggles, Monday-start + next month, mobile no h-overflow — PASS
+Age: 101 rows, 1990 -> 37歳/平成2年 highlight, mobile no h-overflow — PASS
+Print: @media print + @page A4 present in style.css — PASS (physical print not tested)
+
+## Screenshots (screenshots/)
+index-desktop.png, index-mobile.png, index-desktop-dark.png, rokuyo-desktop/mobile.png, holidays-desktop/mobile.png, monthly-desktop/mobile.png, age-desktop/mobile.png (11 files)
+Visually checked index desktop + mobile: clean, nothing cut, no overlap.
+
+## Not verified
+Real Safari/phone, physical A4 print, clipboard permission on file://, 2028 equinox independent source check.
+
+## Gap-complete phase tests (23 Dec 2026)
+Unit: 28 pass / 0 fail — holidays 17 regression, sekki 24 + 立春2/4・夏至6/21・冬至12/22 (NAO), 天赦日 exact 6 dates, 一粒万倍日 60 + Jan list exact, 寅の日 1/11・1/23 + 30/year, dayKanshi anchor 庚辰, 年間休日2027=120 (104+16), 有給1日 GW7連休・2日 max9連休, age before/after birthday, 還暦1967, era boundaries 2019-04-30/05-01・1989-01-07, 干支2027=未, moon range, CSV 366 lines, XLS table, ICS validity + rokuyo ICS 365 events, rokuyo regression.
+Browser (Playwright Chromium, desktop1280 + mobile375): 80 pass / 0 fail, console/page errors 0 (one duplicate-script error on era.html found and fixed, rerun clean). Every new control clicked: moon/kichi toggles, school-year, detail panel (天赦日・寅の日・guide・moon), year XLS/HTML downloads, dark, rokuyo explainer + 天赦日 filter + weekend-大安 list + rokuyo/sekki ICS downloads, holidays stats/paid-leave/sekki24/instructions/combined ICS/XLS, monthly big-memo/mini/BW/simple/landscape/moon/SVG/XLS, age kanreki/before-after/DOB calc/school table/XLS, era conversions + eto table. Mobile overflow 0 on all 6 pages. Fresh screenshots incl. era-desktop/mobile (13 files).
+### Gap checklist (gap -> source -> implemented -> proof)
+1. Direct Excel/PDF downloads (competitors happylilac/motenashio, 知恵袋 Excel demand) -> XLS/CSV year+month+holidays+age, printable HTML annual, SVG, honest print-to-PDF + A4縦横/BW -> download events + content unit tests PASS.
+2. 年齢早見表 depth (知恵袋 Excel age, nenrei-hayami) -> before/after, 還暦 highlight, DOB calc, school table, Excel -> unit + browser PASS.
+3. Rokuyo decision help (Reddit wedding/funeral, AskAJapanese confusion) -> weekend-大安 list, per-type guidance, explainer -> browser PASS; no 大安 page created.
+4. iCal subscribable (Reddit r/japanlife, 知恵袋 Google Calendar) -> holidays/rokuyo/sekki/combined .ics + import steps; subscription pending domain -> ICS unit + download PASS.
+5. Holiday planning numbers (competitor 連休/有給 content) -> 年間休日120日, 連休, 有給 examples -> unit + browser PASS.
+6. 月齢/満月 (満月カレンダー demand in sheet) -> approx moon age + markers labelled 概算 -> unit + browser PASS.
+7. 吉日 stacking (arachne/damaha competitors) -> 寅の日・天赦日・一粒万倍日 all implemented + verified vs sources -> unit exact-match PASS.
+8. Print variants (note memo demand, happylilac variants) -> 大枠メモ/mini/A4横/BW/simple/4月始まり -> browser PASS.
+9. Era conversion confusion (Quora) -> era.html converter + 干支早見表 -> unit boundaries + browser PASS.
+10. 二十四節気 (知恵袋 iCal demand) -> detail + holidays list + ICS, NAO 2027 table -> unit + browser PASS.
+
+## Colour identity + deploy phase (23 Dec 2026)
+- Deep indigo "Indigo Night" palette applied, dark default, light toggle; see COLOR-PLAN.md.
+- Headless Chromium: 6 pages x desktop1280/mobile375 dark-default -> light -> dark toggle, overflow 0, console errors 0: 12/12 PASS. Unit re-check: 2027 holidays 17 + 3/22 substitute + 5 rokuyo samples: PASS (total 13/13).
+- Screenshots refreshed: screenshots/index-desktop-dark.png, index-mobile-dark.png.

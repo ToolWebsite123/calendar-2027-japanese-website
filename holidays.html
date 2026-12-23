@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027年祝日一覧｜こよみカレンダー</title><meta name="description" content="2027年の国民の祝日・振替休日一覧。連休表示、カウントダウン、iCalダウンロード、印刷対応。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23b03a2e'/%3E%3Crect y='26' width='100' height='74' fill='white'/%3E%3Ctext x='50' y='78' font-size='44' text-anchor='middle' fill='%231d2430' font-family='sans-serif' font-weight='bold'%3E27%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("cal-theme")==="light"?"light":"dark";</script>
+</head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html">こよみ<span>カレンダー</span></a><a class="item" href="index.html">ホーム</a><a class="item" href="rokuyo.html">六曜</a><a class="item" href="holidays.html" aria-current=page>祝日</a><a class="item" href="monthly.html">月間印刷</a><a class="item" href="age.html">年齢早見表</a><a class="item" href="era.html">元号変換</a><button type="button" data-theme-toggle aria-label="表示テーマ切替">🌙 ダーク</button></div></header>
+<main class="wrap">
+<h1 id="pageTitle">2027年祝日一覧</h1>
+<p class="lead">国民の祝日と振替休日・国民の休日を一覧で確認できます。連休も自動で表示します。</p>
+<div class="toolbar">
+ <div class="group"><button id="prevY" type="button">◀ 前年</button><span class="year-title" id="title"></span><button id="nextY" type="button">翌年 ▶</button></div>
+ <button id="icalBtn" type="button">📅 祝日 iCal（.ics）</button>
+ <button id="icalAllBtn" type="button">📅 祝日＋六曜＋節気 iCal</button>
+ <button id="dlXls" type="button">📗 Excel（.xls）</button>
+ <button id="dlCsv" type="button">CSV</button>
+ <button id="printBtn" type="button" class="primary">🖨 印刷する</button>
+</div>
+<section class="detail" id="nextHol" aria-live="polite"></section>
+<div id="listArea"></div>
+<h2>休みの数と連休プラン</h2><section class="detail" id="stats"></section>
+<h2>連休</h2><div id="renkyu"></div>
+<h2>有給休暇で作れる連休の例</h2><div id="paid"></div>
+<h2>二十四節気一覧</h2><div id="sekki"></div>
+<section class="detail no-print"><h2>iCalの取り込み方（Googleカレンダー / Apple）</h2>
+<p><strong>Googleカレンダー（パソコン）：</strong>右上の歯車「設定」→「インポート/エクスポート」→「ファイルを選択」でダウンロードした .ics を選び、追加先カレンダーを指定して「インポート」。</p>
+<p><strong>iPhone / Appleカレンダー：</strong>ダウンロードした .ics ファイルを開き、「すべて追加」→ 追加先カレンダーを選んで完了。Macではカレンダーアプリでファイルをダブルクリックします。</p>
+<p>※URLで自動更新される「購読カレンダー」は、サイト公開（ドメイン決定）後に提供予定です。今は .ics ファイルの取り込みでご利用ください。年が変わったら新しい年のファイルを再度取り込んでください。</p></section>
+<p>出典：内閣府「国民の祝日について」／国立天文台「暦要項」（春分・秋分の日）。</p>
+</main>
+<footer class="site"><div class="wrap">
+<p>祝日データの出典：内閣府「国民の祝日について」、春分・秋分の日は国立天文台「暦要項」に基づく日付を使用しています。六曜は旧暦から計算しています。</p>
+<p>運営者：[運営者名]　お問い合わせ：[連絡先]　※公開前に正式な情報を入れてください。</p>
+<p><a href="index.html">ホーム</a> ・ <a href="rokuyo.html">六曜カレンダー</a> ・ <a href="holidays.html">祝日一覧</a> ・ <a href="monthly.html">月間印刷</a> ・ <a href="age.html">年齢早見表</a> ・ <a href="era.html">西暦・和暦変換</a></p>
+</div></footer>
+<script src="assets/common.js"></script><script>
+let year=2027;const $=id=>document.getElementById(id);
+function isOff(y,m,d,hol){const wd=new Date(y,m-1,d).getDay();return wd===0||wd===6||hol.has(key(y,m,d));}
+function render(){$("title").textContent=year+"年";$("pageTitle").textContent=year+"年祝日一覧";document.title=year+"年祝日一覧｜こよみカレンダー";
+ const hol=holidays(year);const rows=[...hol.entries()];
+ let h='<table class="list responsive"><thead><tr><th>日付</th><th>曜日</th><th>祝日名</th><th>六曜</th></tr></thead><tbody>';
+ rows.forEach(([k,n])=>{const[y,m,d]=k.split("-").map(Number);h+='<tr><td data-label="日付">'+m+'月'+d+'日</td><td data-label="曜日">'+WD[new Date(y,m-1,d).getDay()]+'曜日</td><td data-label="祝日名"><strong>'+n+'</strong></td><td data-label="六曜">'+rokuyo(y,m,d)+'</td></tr>';});
+ $("listArea").innerHTML=h+"</tbody></table><p>合計 <strong>"+rows.length+"日</strong>（振替休日・国民の休日を含む）</p>";
+ // 連休: runs of >=3 off days including at least one holiday
+ const runs=[];let start=null;
+ for(let dt=new Date(year,0,1);dt.getFullYear()===year;dt=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)){
+  const off=isOff(dt.getFullYear(),dt.getMonth()+1,dt.getDate(),hol);
+  if(off&&!start)start=new Date(dt);
+  if((!off||dt.getMonth()===11&&dt.getDate()===31)&&start){const end=off?new Date(dt):new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()-1);
+   const len=Math.round((end-start)/86400000)+1;let hasHol=false;for(let x=new Date(start);x<=end;x=new Date(x.getFullYear(),x.getMonth(),x.getDate()+1))if(hol.has(key(x.getFullYear(),x.getMonth()+1,x.getDate())))hasHol=true;
+   if(len>=3&&hasHol)runs.push([new Date(start),end,len]);start=null;}}
+ $("renkyu").innerHTML=runs.length?'<ul>'+runs.map(([a,b,l])=>'<li>'+(a.getMonth()+1)+'月'+a.getDate()+'日 〜 '+(b.getMonth()+1)+'月'+b.getDate()+'日<span class="badge">'+l+'連休</span></li>').join("")+'</ul>':'<p>3日以上の連休はありません。</p>';
+ // next holiday countdown (from today, across 2026-2028)
+ const now=new Date();now.setHours(0,0,0,0);let found=null;
+ for(let y=2026;y<=2028&&!found;y++)for(const[k,n]of holidays(y)){const[yy,m,d]=k.split("-").map(Number);const dt=new Date(yy,m-1,d);if(dt>=now){found={dt,n,k};break;}}
+ const st=offStats(year);
+ $("stats").innerHTML="<h2>"+year+"年の年間休日数："+st.totalOff+"日</h2><p>土日 "+st.weekend+"日 ＋ 平日に当たる祝日・休日 "+st.weekdayHol+"日（祝日・休日は合計"+st.holidays+"日、うち土日と重なる分は除いています）。土日休みの方の目安です。</p>";
+ const fmt=dt=>(dt.getMonth()+1)+"月"+dt.getDate()+"日（"+WD[dt.getDay()]+"）";
+ const p1=paidLeaveExamples(year,1),p2=paidLeaveExamples(year,2);
+ $("paid").innerHTML="<p><strong>有給1日</strong>で作れる連休の例：</p><ul>"+p1.map(e=>"<li>"+fmt(e.start)+"〜"+fmt(e.end)+"<span class='badge'>"+e.len+"連休</span>（有給："+fmt(e.leaveStart)+"）</li>").join("")+"</ul>"
+  +"<p><strong>有給2日</strong>で作れる連休の例：</p><ul>"+p2.map(e=>"<li>"+fmt(e.start)+"〜"+fmt(e.end)+"<span class='badge'>"+e.len+"連休</span></li>").join("")+"</ul>"
+  +"<p>※土日休みを前提に自動計算した例です。会社の休日規定をご確認ください。</p>";
+ $("sekki").innerHTML='<table class="list responsive"><thead><tr><th>節気</th><th>日付</th><th>曜日</th></tr></thead><tbody>'
+  +sekkiList(year).map(x=>'<tr><td data-label="節気"><strong>'+x[2]+'</strong></td><td data-label="日付">'+x[0]+'月'+x[1]+'日</td><td data-label="曜日">'+WD[new Date(year,x[0]-1,x[1]).getDay()]+'曜日</td></tr>').join("")+"</tbody></table>"
+  +(year===2027?"<p>出典：国立天文台「令和9年（2027）暦要項」。</p>":"<p>※この年の節気日付は概算です。正式な日付は国立天文台の暦要項でご確認ください。</p>");
+ $("nextHol").innerHTML=found?"<h2>次の祝日："+found.n+"</h2><p>"+found.dt.getFullYear()+"年"+(found.dt.getMonth()+1)+"月"+found.dt.getDate()+"日（"+WD[found.dt.getDay()]+"）まで あと <strong>"+Math.round((found.dt-now)/86400000)+"日</strong></p>":"<h2>次の祝日</h2><p>表示範囲内にありません。</p>";
+}
+$("prevY").onclick=()=>{year=Math.max(2026,year-1);render();};$("nextY").onclick=()=>{year=Math.min(2028,year+1);render();};
+$("printBtn").onclick=()=>window.print();
+$("icalBtn").onclick=()=>{const hol=holidays(year);let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//koyomi-calendar//JP\r\n";
+ hol.forEach((n,k)=>{const[y,m,d]=k.split("-");const end=new Date(+y,+m-1,+d+1);const ek=end.getFullYear()+String(end.getMonth()+1).padStart(2,"0")+String(end.getDate()).padStart(2,"0");
+  ics+="BEGIN:VEVENT\r\nUID:"+k+"@koyomi-calendar\r\nDTSTART;VALUE=DATE:"+y+m+d+"\r\nDTEND;VALUE=DATE:"+ek+"\r\nSUMMARY:"+n+"\r\nEND:VEVENT\r\n";});
+ ics+="END:VCALENDAR\r\n";const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="holidays-"+year+".ics";a.click();URL.revokeObjectURL(a.href);toast("iCalをダウンロードしました");};
+$("icalAllBtn").onclick=()=>{const ev=[];holidays(year).forEach((n,k)=>ev.push({date:k,title:n}));
+ for(let dt=new Date(year,0,1);dt.getFullYear()===year;dt=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)){
+  const m=dt.getMonth()+1,d=dt.getDate();ev.push({date:key(year,m,d),title:"六曜："+rokuyo(year,m,d)});}
+ sekkiList(year).forEach(x=>ev.push({date:key(year,x[0],x[1]),title:"二十四節気："+x[2]}));
+ download("holidays-rokuyo-sekki-"+year+".ics",icsOf(ev,"祝日・六曜・節気 "+year),"text/calendar");toast("iCalをダウンロードしました");};
+$("dlXls").onclick=()=>{const rows=[["日付","曜日","祝日名","六曜"]];holidays(year).forEach((n,k)=>{const[y,m,d]=k.split("-").map(Number);rows.push([k,WD[new Date(y,m-1,d).getDay()]+"曜日",n,rokuyo(y,m,d)]);});
+ download("holidays-"+year+".xls",xlsOf(year+"年祝日一覧",rows),"application/vnd.ms-excel");toast("Excelをダウンロードしました");};
+$("dlCsv").onclick=()=>{const rows=[["日付","曜日","祝日名","六曜"]];holidays(year).forEach((n,k)=>{const[y,m,d]=k.split("-").map(Number);rows.push([k,WD[new Date(y,m-1,d).getDay()]+"曜日",n,rokuyo(y,m,d)]);});
+ download("holidays-"+year+".csv",csvOf(rows),"text/csv;charset=utf-8");toast("CSVをダウンロードしました");};
+render();
+</script></body></html>

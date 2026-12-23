@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六曜カレンダー 2027年｜こよみカレンダー</title><meta name="description" content="大安・仏滅など六曜を月ごとに確認できるカレンダー。種類ごとの絞り込みと印刷に対応。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23b03a2e'/%3E%3Crect y='26' width='100' height='74' fill='white'/%3E%3Ctext x='50' y='78' font-size='44' text-anchor='middle' fill='%231d2430' font-family='sans-serif' font-weight='bold'%3E27%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("cal-theme")==="light"?"light":"dark";</script>
+</head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html">こよみ<span>カレンダー</span></a><a class="item" href="index.html">ホーム</a><a class="item" href="rokuyo.html" aria-current=page>六曜</a><a class="item" href="holidays.html">祝日</a><a class="item" href="monthly.html">月間印刷</a><a class="item" href="age.html">年齢早見表</a><a class="item" href="era.html">元号変換</a><button type="button" data-theme-toggle aria-label="表示テーマ切替">🌙 ダーク</button></div></header>
+<main class="wrap">
+<h1>六曜カレンダー</h1>
+<p class="lead">大安・赤口・先勝・友引・先負・仏滅を月ごとに確認できます。種類を押すとその日だけ目立たせます。</p>
+<div class="toolbar">
+ <div class="group"><button id="prevM" type="button">◀ 前月</button><span class="year-title" id="title"></span><button id="nextM" type="button">翌月 ▶</button></div>
+ <div class="group"><select id="yearSel" aria-label="年"></select><select id="monthSel" aria-label="月"></select></div>
+ <div class="group" id="filters"></div>
+ <button id="printBtn" type="button" class="primary">🖨 印刷する</button>
+</div>
+<section class="detail"><h2>六曜とは（はじめての方へ）</h2>
+<p>六曜（ろくよう）は、大安・赤口・先勝・友引・先負・仏滅の6つが順にめぐる、昔からカレンダーに書かれてきた「日取りの目安」です。旧暦の月と日から決まります。結婚式は大安、葬儀は友引を避ける、といった風習がありますが、科学的な根拠や法律上の決まりではなく、気にしない人も増えています。家族や会場の都合とあわせて、参考としてご覧ください。</p></section>
+<div class="toolbar no-print"><strong>吉日フィルター：</strong>
+<button id="fTensha" type="button" aria-pressed="false">★天赦日</button>
+<button id="fIchiryu" type="button" aria-pressed="false">★一粒万倍日</button>
+<button id="fTora" type="button" aria-pressed="false">★寅の日</button>
+<button id="weekendDaian" type="button">土日の大安を一覧</button>
+<button id="dlRokuyoIcs" type="button">📅 六曜 iCal（.ics）</button>
+<button id="dlSekkiIcs" type="button">📅 二十四節気 iCal（.ics）</button></div>
+<p id="counts" aria-live="polite"></p><div id="daianList"></div>
+<div id="calArea"></div>
+<h2>六曜の意味と日取りの目安</h2><div class="cards" id="meanings"></div>
+</main>
+<footer class="site"><div class="wrap">
+<p>祝日データの出典：内閣府「国民の祝日について」、春分・秋分の日は国立天文台「暦要項」に基づく日付を使用しています。六曜は旧暦から計算しています。</p>
+<p>運営者：[運営者名]　お問い合わせ：[連絡先]　※公開前に正式な情報を入れてください。</p>
+<p><a href="index.html">ホーム</a> ・ <a href="rokuyo.html">六曜カレンダー</a> ・ <a href="holidays.html">祝日一覧</a> ・ <a href="monthly.html">月間印刷</a> ・ <a href="age.html">年齢早見表</a> ・ <a href="era.html">西暦・和暦変換</a></p>
+</div></footer>
+<script src="assets/common.js"></script><script>
+let year=2027,month=new Date().getMonth()+1,filter=null,kichiFilter=null;const $=id=>document.getElementById(id);
+[2026,2027,2028].forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y+"年";$("yearSel").appendChild(o);});
+for(let m=1;m<=12;m++){const o=document.createElement("option");o.value=m;o.textContent=m+"月";$("monthSel").appendChild(o);}
+ROKUYO.forEach(r=>{const b=document.createElement("button");b.type="button";b.textContent=r;b.dataset.rk=r;b.setAttribute("aria-pressed","false");
+ b.onclick=()=>{filter=filter===r?null:r;render();};$("filters").appendChild(b);});
+$("meanings").innerHTML=ROKUYO.map(r=>'<article class="card"><h3>'+r+'</h3><p>'+ROKUYO_MEANING[r]+'</p><p>結婚式・入籍：'+ROKUYO_GUIDE[r].wedding+'<br>葬儀・告別式：'+ROKUYO_GUIDE[r].funeral+'<br>引っ越し・開店：'+ROKUYO_GUIDE[r].moving+'</p></article>').join("")
+ +'<article class="card"><h3>★天赦日・一粒万倍日・寅の日</h3><p>天赦日は暦の上で最上の吉日とされ、年に5〜6回です。一粒万倍日は「一粒の籾が万倍に実る」日で、物事を始めるのによいとされます（借金は避けたい日とも）。寅の日は12日ごとに来て、金運や旅立ちによいとされます。いずれも言い伝えであり、結果を保証するものではありません。</p></article>';
+function render(){$("title").textContent=year+"年"+month+"月";$("yearSel").value=year;$("monthSel").value=month;
+ document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.rk===filter));
+ const days=new Date(year,month,0).getDate();const c={};ROKUYO.forEach(r=>c[r]=0);
+ for(let d=1;d<=days;d++)c[rokuyo(year,month,d)]++;
+ $("counts").innerHTML=ROKUYO.map(r=>r+" <strong>"+c[r]+"日</strong>").join(" ・ ")+(filter?"（"+filter+" を表示中）":"");
+ $("calArea").innerHTML='<section class="month-card"><h2>'+year+'年'+month+'月の六曜</h2>'+monthTable(year,month,{big:true,filter,showKichi:true,showMoon:true})+'</section>';
+ if(kichiFilter){document.querySelectorAll('#calArea td[data-date]').forEach(td=>{const[y,m,d]=td.dataset.date.split('-').map(Number);if(!kichijitsu(y,m,d).includes(kichiFilter))td.classList.add('dim');else td.classList.remove('dim');});}
+}
+$("prevM").onclick=()=>{month--;if(month<1){month=12;year=Math.max(2026,year-1);}render();};
+$("nextM").onclick=()=>{month++;if(month>12){month=1;year=Math.min(2028,year+1);}render();};
+$("yearSel").onchange=e=>{year=+e.target.value;render();};$("monthSel").onchange=e=>{month=+e.target.value;render();};
+$("printBtn").onclick=()=>window.print();
+[["fTensha","天赦日"],["fIchiryu","一粒万倍日"],["fTora","寅の日"]].forEach(([id,name])=>{$(id).onclick=()=>{kichiFilter=kichiFilter===name?null:name;
+ ["fTensha","fIchiryu","fTora"].forEach(x=>$(x).setAttribute("aria-pressed",false));if(kichiFilter)$(id).setAttribute("aria-pressed",true);render();};});
+$("weekendDaian").onclick=()=>{const hol=holidays(year);const list=[];
+ for(let dt=new Date(year,0,1);dt.getFullYear()===year;dt=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)){
+  const m=dt.getMonth()+1,d=dt.getDate();if((dt.getDay()===0||dt.getDay()===6)&&rokuyo(year,m,d)==="大安")
+   list.push(m+"月"+d+"日（"+WD[dt.getDay()]+"）"+(hol.has(key(year,m,d))?"・"+hol.get(key(year,m,d)):""));}
+ $("daianList").innerHTML='<section class="detail"><h2>'+year+'年 土日に当たる大安（'+list.length+'日）</h2><p>'+list.join(" ／ ")+'</p><p>結婚式・入籍の日取り探しの参考にどうぞ。会場の空き状況は各会場でご確認ください。</p></section>';};
+$("dlRokuyoIcs").onclick=()=>{const ev=[];for(let dt=new Date(year,0,1);dt.getFullYear()===year;dt=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)){
+  const m=dt.getMonth()+1,d=dt.getDate();ev.push({date:key(year,m,d),title:"六曜："+rokuyo(year,m,d)});}
+ download("rokuyo-"+year+".ics",icsOf(ev,"六曜 "+year),"text/calendar");toast("六曜iCalをダウンロードしました");};
+$("dlSekkiIcs").onclick=()=>{const ev=sekkiList(year).map(s=>({date:key(year,s[0],s[1]),title:"二十四節気："+s[2]}));
+ download("sekki-"+year+".ics",icsOf(ev,"二十四節気 "+year),"text/calendar");toast("二十四節気iCalをダウンロードしました");};
+render();
+</script></body></html>

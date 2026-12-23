@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027年カレンダー（祝日・六曜）｜こよみカレンダー</title><meta name="description" content="2027年の祝日・六曜入りカレンダー。年間・月間表示、印刷対応、無料で使えます。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23b03a2e'/%3E%3Crect y='26' width='100' height='74' fill='white'/%3E%3Ctext x='50' y='78' font-size='44' text-anchor='middle' fill='%231d2430' font-family='sans-serif' font-weight='bold'%3E27%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("cal-theme")==="light"?"light":"dark";</script>
+</head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html">こよみ<span>カレンダー</span></a><a class="item" href="index.html" aria-current=page>ホーム</a><a class="item" href="rokuyo.html">六曜</a><a class="item" href="holidays.html">祝日</a><a class="item" href="monthly.html">月間印刷</a><a class="item" href="age.html">年齢早見表</a><a class="item" href="era.html">元号変換</a><button type="button" data-theme-toggle aria-label="表示テーマ切替">🌙 ダーク</button></div></header>
+<main class="wrap">
+<h1 id="pageTitle">2027年カレンダー</h1>
+<p class="lead">祝日と六曜がひと目で分かる無料カレンダー。日付を押すと詳しい情報が見られます。印刷もできます。</p>
+<div class="toolbar" role="group" aria-label="カレンダー設定">
+ <div class="group"><button id="prevYear" type="button">◀ 前年</button><span class="year-title" id="yearTitle">2027年</span><button id="nextYear" type="button">翌年 ▶</button></div>
+ <div class="group"><button id="viewYear" type="button" aria-pressed="true">年間表示</button><button id="viewMonth" type="button" aria-pressed="false">月間表示</button></div>
+ <div class="group" id="monthNav" hidden><button id="prevMonth" type="button">◀ 前月</button><select id="monthSel" aria-label="月を選ぶ"></select><button id="nextMonth" type="button">翌月 ▶</button></div>
+ <div class="group"><label>週の始まり</label><button id="wsSun" type="button" aria-pressed="true">日曜</button><button id="wsMon" type="button" aria-pressed="false">月曜</button></div>
+ <div class="group"><button id="toggleRk" type="button" aria-pressed="true">六曜を表示</button><button id="todayBtn" type="button">今日へ</button><button id="toggleMoon" type="button" aria-pressed="false">🌕 満月・新月</button><button id="toggleKichi" type="button" aria-pressed="false">★ 吉日</button><button id="schoolBtn" type="button" aria-pressed="false">4月始まり（学校年度）</button><button id="printBtn" type="button" class="primary">🖨 印刷する</button></div>
+</div>
+<section class="detail" id="detail" aria-live="polite"><h2>日付を選んでください</h2><p>カレンダーの日付を押すと、曜日・元号・祝日・六曜の意味がここに表示されます。</p></section>
+<div class="toolbar no-print"><strong>ダウンロード：</strong>
+<button id="dlYearXls" type="button">📗 年間カレンダー Excel（.xls）</button>
+<button id="dlYearCsv" type="button">年間CSV</button>
+<button id="dlYearHtml" type="button">印刷用HTML（年間一枚）</button>
+<button id="dlMonthXls" type="button">📗 表示中の月 Excel（.xls）</button>
+<span>PDFは「印刷する」→ 送信先で「PDFに保存」を選んでください（偽PDFではなく印刷画面から保存します）。</span></div>
+<div id="calArea"></div>
+</main>
+<footer class="site"><div class="wrap">
+<p>祝日データの出典：内閣府「国民の祝日について」、春分・秋分の日は国立天文台「暦要項」に基づく日付を使用しています。六曜は旧暦から計算しています。</p>
+<p>運営者：[運営者名]　お問い合わせ：[連絡先]　※公開前に正式な情報を入れてください。</p>
+<p><a href="index.html">ホーム</a> ・ <a href="rokuyo.html">六曜カレンダー</a> ・ <a href="holidays.html">祝日一覧</a> ・ <a href="monthly.html">月間印刷</a> ・ <a href="age.html">年齢早見表</a> ・ <a href="era.html">西暦・和暦変換</a></p>
+</div></footer>
+<script src="assets/common.js"></script><script>
+let year=2027,month=new Date().getMonth()+1,view="year",weekStart=0,showRk=true,selected=null,showMoon=false,showKichi=false,school=false;
+const $=id=>document.getElementById(id);
+for(let m=1;m<=12;m++){const o=document.createElement("option");o.value=m;o.textContent=m+"月";$("monthSel").appendChild(o);}
+function render(){
+ $("yearTitle").textContent=year+"年（"+eraYear(year)+"）";
+ $("pageTitle").textContent=year+"年カレンダー";
+ document.title=year+"年カレンダー（祝日・六曜）｜こよみカレンダー";
+ $("viewYear").setAttribute("aria-pressed",view==="year");$("viewMonth").setAttribute("aria-pressed",view==="month");
+ $("monthNav").hidden=view!=="month";$("monthSel").value=month;
+ $("wsSun").setAttribute("aria-pressed",weekStart===0);$("wsMon").setAttribute("aria-pressed",weekStart===1);
+ $("toggleRk").setAttribute("aria-pressed",showRk);$("toggleRk").textContent=showRk?"六曜を表示中":"六曜を非表示";
+ const opt={weekStart,showRokuyo:showRk,big:view==="month",showMoon,showKichi};
+ if(view==="year"){let h='<div class="grid-year">';
+  if(school){for(let i=0;i<12;i++){const m=4+i>12?4+i-12:4+i;const y=4+i>12?year+1:year;h+='<section class="month-card"><h2>'+y+'年'+m+'月</h2>'+monthTable(y,m,opt)+'</section>';}}
+  else for(let m=1;m<=12;m++)h+='<section class="month-card"><h2>'+m+'月</h2>'+monthTable(year,m,opt)+'</section>';
+  $("calArea").innerHTML=h+"</div>";}
+ else $("calArea").innerHTML='<section class="month-card"><h2>'+year+'年'+month+'月</h2>'+monthTable(year,month,opt)+'</section>';
+ if(selected){const td=document.querySelector('td[data-date="'+selected+'"]');if(td)td.classList.add("selected");}
+ document.querySelectorAll(".day").forEach(b=>b.addEventListener("click",()=>selectDate(b.dataset.date)));
+}
+function selectDate(k){selected=k;const[y,m,d]=k.split("-").map(Number);const wd=new Date(y,m-1,d).getDay();const hn=holidays(y).get(k);const rk=rokuyo(y,m,d);
+ const diff=Math.round((new Date(y,m-1,d)-new Date().setHours(0,0,0,0))/86400000);
+ const diffTxt=diff===0?"今日です":diff>0?"今日から "+diff+" 日後です":"今日から "+(-diff)+" 日前です";
+ const g=ROKUYO_GUIDE[rk];const kj=kichijitsu(y,m,d);const sk=sekkiOn(y,m,d);
+ $("detail").innerHTML="<h2>"+y+"年"+m+"月"+d+"日（"+WD[wd]+"）</h2><p>"+eraOfDate(y,m,d)+" ・ "+(hn?"祝日：<strong>"+hn+"</strong>":"祝日ではありません")+" ・ 六曜：<strong>"+rk+"</strong>"+(kj.length?" ・ 吉日：<strong>★"+kj.join("・")+"</strong>":"")+(sk?" ・ 二十四節気：<strong>"+sk+"</strong>":"")+"</p>"
+ +"<p>"+ROKUYO_MEANING[rk]+"</p><p>月齢（概算）：<strong>"+moonAge(y,m,d).toFixed(1)+"</strong>"+(moonMark(y,m,d)?"　"+moonMark(y,m,d):"")+" ・ 日の干支："+dayKanshi(y,m,d).name+"</p>"
+ +"<p><strong>日取りの目安</strong>（言い伝え・参考）<br>結婚式・入籍："+g.wedding+"<br>葬儀・告別式："+g.funeral+"<br>引っ越し・開店："+g.moving+(rk==="仏滅"?"<br>※仏滅を避けたい場合は前後の日もご確認ください。":"")+"</p>"
+ +"<p>"+diffTxt+'</p><button type="button" id="copyBtn">📋 この日付情報をコピー</button>';
+ document.querySelectorAll("td.selected").forEach(t=>t.classList.remove("selected"));
+ const td=document.querySelector('td[data-date="'+k+'"]');if(td)td.classList.add("selected");
+ $("copyBtn").addEventListener("click",async()=>{const txt=y+"年"+m+"月"+d+"日（"+WD[wd]+"）"+(hn?" "+hn:"")+" 六曜："+rk;
+  try{await navigator.clipboard.writeText(txt);toast("コピーしました");}catch(e){toast("コピーできませんでした");}});
+}
+$("prevYear").onclick=()=>{year=Math.max(2026,year-1);render();};
+$("nextYear").onclick=()=>{year=Math.min(2028,year+1);render();};
+$("viewYear").onclick=()=>{view="year";render();};$("viewMonth").onclick=()=>{view="month";render();};
+$("monthSel").onchange=e=>{month=+e.target.value;render();};
+$("prevMonth").onclick=()=>{month--;if(month<1){month=12;year=Math.max(2026,year-1);}render();};
+$("nextMonth").onclick=()=>{month++;if(month>12){month=1;year=Math.min(2028,year+1);}render();};
+$("wsSun").onclick=()=>{weekStart=0;render();};$("wsMon").onclick=()=>{weekStart=1;render();};
+$("toggleRk").onclick=()=>{showRk=!showRk;render();};
+$("todayBtn").onclick=()=>{const t=new Date();year=Math.min(2028,Math.max(2026,t.getFullYear()));month=t.getMonth()+1;view="month";render();selectDate(todayKey());};
+$("printBtn").onclick=()=>window.print();
+$("toggleMoon").onclick=()=>{showMoon=!showMoon;$("toggleMoon").setAttribute("aria-pressed",showMoon);render();};
+$("toggleKichi").onclick=()=>{showKichi=!showKichi;$("toggleKichi").setAttribute("aria-pressed",showKichi);render();};
+$("schoolBtn").onclick=()=>{school=!school;view="year";$("schoolBtn").setAttribute("aria-pressed",school);toast(school?year+"年4月〜"+(year+1)+"年3月を表示":"1月始まりに戻しました");render();};
+$("dlYearXls").onclick=()=>{download("calendar-"+year+".xls",xlsOf(year+"年カレンダー（祝日・六曜入り）",yearRows(year)),"application/vnd.ms-excel");toast("Excelをダウンロードしました");};
+$("dlYearCsv").onclick=()=>{download("calendar-"+year+".csv",csvOf(yearRows(year)),"text/csv;charset=utf-8");toast("CSVをダウンロードしました");};
+$("dlMonthXls").onclick=()=>{download("calendar-"+year+"-"+month+".xls",xlsOf(year+"年"+month+"月カレンダー",monthRows(year,month)),"application/vnd.ms-excel");toast("Excelをダウンロードしました");};
+$("dlYearHtml").onclick=()=>{let body="<h1>"+year+"年カレンダー（年間一枚・祝日・六曜入り）</h1><div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>";
+ for(let m=1;m<=12;m++)body+="<section><h2>"+m+"月</h2>"+monthTable(year,m,{weekStart,showRokuyo:true,showKichi:true})+"</section>";
+ const css=document.querySelector('link[rel=stylesheet]')?"":"";
+ download("calendar-"+year+"-print.html","<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><title>"+year+"年カレンダー</title><style>body{font-family:sans-serif}table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{border:1px solid #999;padding:2px;font-size:11px;vertical-align:top}.day{background:none;border:none;text-align:left}.num{font-weight:bold}.rk,.hn,.kichi{display:block;font-size:9px}.hn{color:#b03a2e}@page{size:A4 landscape;margin:8mm}</style></head><body>"+body+"</div><p>印刷画面で「PDFに保存」を選ぶとPDFになります。</p></body></html>","text/html;charset=utf-8");toast("印刷用HTMLをダウンロードしました");};
+render();
+</script></body></html>

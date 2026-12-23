@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月間カレンダー印刷（A4）｜こよみカレンダー</title><meta name="description" content="A4に大きく印刷できる月間カレンダー。メモ欄・六曜・祝日の表示切替、PDF保存対応。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23b03a2e'/%3E%3Crect y='26' width='100' height='74' fill='white'/%3E%3Ctext x='50' y='78' font-size='44' text-anchor='middle' fill='%231d2430' font-family='sans-serif' font-weight='bold'%3E27%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("cal-theme")==="light"?"light":"dark";</script>
+</head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html">こよみ<span>カレンダー</span></a><a class="item" href="index.html">ホーム</a><a class="item" href="rokuyo.html">六曜</a><a class="item" href="holidays.html">祝日</a><a class="item" href="monthly.html" aria-current=page>月間印刷</a><a class="item" href="age.html">年齢早見表</a><a class="item" href="era.html">元号変換</a><button type="button" data-theme-toggle aria-label="表示テーマ切替">🌙 ダーク</button></div></header>
+<main class="wrap">
+<h1>月間カレンダー印刷</h1>
+<p class="lead">A4用紙に大きく印刷できる月間カレンダーです。メモ欄・六曜・祝日の表示を選べます。</p>
+<div class="toolbar">
+ <div class="group"><button id="prevM" type="button">◀ 前月</button><span class="year-title" id="title"></span><button id="nextM" type="button">翌月 ▶</button></div>
+ <div class="group"><select id="yearSel" aria-label="年"></select><select id="monthSel" aria-label="月"></select></div>
+ <div class="group"><button id="tMemo" type="button" aria-pressed="true">メモ欄</button><button id="tRk" type="button" aria-pressed="true">六曜</button><button id="tHol" type="button" aria-pressed="true">祝日</button></div>
+ <div class="group"><label>週の始まり</label><button id="wsSun" type="button" aria-pressed="true">日曜</button><button id="wsMon" type="button" aria-pressed="false">月曜</button></div>
+ <div class="group"><button id="tBigMemo" type="button" aria-pressed="false">大枠メモ</button>
+ <button id="tMini" type="button" aria-pressed="false">前後月ミニ</button>
+ <button id="tLand" type="button" aria-pressed="false">A4横</button>
+ <button id="tBw" type="button" aria-pressed="false">白黒（モノクロ）</button>
+ <button id="tSimple" type="button" aria-pressed="false">シンプル</button>
+ <button id="tMoon" type="button" aria-pressed="false">🌕月齢</button></div>
+ <button id="dlXls" type="button">📗 Excel（.xls）</button>
+ <button id="dlSvg" type="button">SVGダウンロード</button>
+ <button id="printBtn" type="button" class="primary">🖨 印刷 / PDF保存</button>
+</div>
+<div id="calArea"></div>
+<p class="no-print">PDFは印刷画面で送信先「PDFに保存」を選んで保存してください（このボタンは印刷画面を開きます）。白黒モードは家庭用プリンターで薄くならないよう、文字を濃く表示します。</p><div id="miniArea"></div>
+</main>
+<footer class="site"><div class="wrap">
+<p>祝日データの出典：内閣府「国民の祝日について」、春分・秋分の日は国立天文台「暦要項」に基づく日付を使用しています。六曜は旧暦から計算しています。</p>
+<p>運営者：[運営者名]　お問い合わせ：[連絡先]　※公開前に正式な情報を入れてください。</p>
+<p><a href="index.html">ホーム</a> ・ <a href="rokuyo.html">六曜カレンダー</a> ・ <a href="holidays.html">祝日一覧</a> ・ <a href="monthly.html">月間印刷</a> ・ <a href="age.html">年齢早見表</a> ・ <a href="era.html">西暦・和暦変換</a></p>
+</div></footer>
+<script src="assets/common.js"></script><script>
+let year=2027,month=new Date().getMonth()+1,memo=true,rk=true,hol=true,ws=0,bigMemo=false,mini=false,land=false,bw=false,simple=false,moon=false;const $=id=>document.getElementById(id);
+[2026,2027,2028].forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y+"年";$("yearSel").appendChild(o);});
+for(let m=1;m<=12;m++){const o=document.createElement("option");o.value=m;o.textContent=m+"月";$("monthSel").appendChild(o);}
+function render(){$("title").textContent=year+"年"+month+"月";$("yearSel").value=year;$("monthSel").value=month;
+ $("tMemo").setAttribute("aria-pressed",memo);$("tRk").setAttribute("aria-pressed",rk);$("tHol").setAttribute("aria-pressed",hol);
+ $("wsSun").setAttribute("aria-pressed",ws===0);$("wsMon").setAttribute("aria-pressed",ws===1);
+ $("calArea").innerHTML='<section class="month-card"><h2>'+year+'年'+month+'月（'+eraYear(year)+'）</h2>'+monthTable(year,month,{big:true,memo,showRokuyo:rk,showHoliday:hol,weekStart:ws,bigMemo,showMoon:moon,showKichi:true})+'</section>';
+ document.body.classList.toggle("bw",bw);document.body.classList.toggle("simple",simple);document.body.classList.toggle("print-land",land);
+ [["tBigMemo",bigMemo],["tMini",mini],["tLand",land],["tBw",bw],["tSimple",simple],["tMoon",moon]].forEach(([id,v])=>$(id).setAttribute("aria-pressed",v));
+ if(mini){const pm=month===1?[year-1,12]:[year,month-1],nm=month===12?[year+1,1]:[year,month+1];
+  $("miniArea").innerHTML='<div class="mini-cal"><section class="month-card"><h2>'+pm[0]+'年'+pm[1]+'月</h2>'+monthTable(pm[0],pm[1],{weekStart:ws,showRokuyo:false})+'</section>'
+  +'<section class="month-card"><h2>'+nm[0]+'年'+nm[1]+'月</h2>'+monthTable(nm[0],nm[1],{weekStart:ws,showRokuyo:false})+'</section></div>';}
+ else $("miniArea").innerHTML="";}
+$("prevM").onclick=()=>{month--;if(month<1){month=12;year=Math.max(2026,year-1);}render();};
+$("nextM").onclick=()=>{month++;if(month>12){month=1;year=Math.min(2028,year+1);}render();};
+$("yearSel").onchange=e=>{year=+e.target.value;render();};$("monthSel").onchange=e=>{month=+e.target.value;render();};
+$("tMemo").onclick=()=>{memo=!memo;render();};$("tRk").onclick=()=>{rk=!rk;render();};$("tHol").onclick=()=>{hol=!hol;render();};
+$("wsSun").onclick=()=>{ws=0;render();};$("wsMon").onclick=()=>{ws=1;render();};
+$("printBtn").onclick=()=>window.print();
+$("tBigMemo").onclick=()=>{bigMemo=!bigMemo;render();};$("tMini").onclick=()=>{mini=!mini;render();};
+$("tLand").onclick=()=>{land=!land;render();toast(land?"A4横向きで印刷します":"A4縦向きに戻しました");};
+$("tBw").onclick=()=>{bw=!bw;render();};$("tSimple").onclick=()=>{simple=!simple;render();};$("tMoon").onclick=()=>{moon=!moon;render();};
+$("dlXls").onclick=()=>{download("calendar-"+year+"-"+month+".xls",xlsOf(year+"年"+month+"月カレンダー（祝日・六曜入り）",monthRows(year,month)),"application/vnd.ms-excel");toast("Excelをダウンロードしました");};
+$("dlSvg").onclick=()=>{const hol=holidays(year);const days=new Date(year,month,0).getDate();const off=(new Date(year,month-1,1).getDay()-ws+7)%7;
+ const W=840,cw=W/7,ch=86,rowsN=Math.ceil((off+days)/7),H=70+rowsN*ch;let g="";
+ for(let i=0;i<7;i++)g+='<text x="'+(i*cw+cw/2)+'" y="58" text-anchor="middle" font-size="16" font-weight="bold">'+WD[(ws+i)%7]+'</text>';
+ for(let d=1;d<=days;d++){const idx=off+d-1,x=(idx%7)*cw,y=70+Math.floor(idx/7)*ch;const k=key(year,month,d);const hn=hol.get(k);
+  g+='<rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+ch+'" fill="white" stroke="#999"/>'
+  +'<text x="'+(x+8)+'" y="'+(y+24)+'" font-size="20" font-weight="bold" fill="'+(hn||new Date(year,month-1,d).getDay()===0?"#b03a2e":new Date(year,month-1,d).getDay()===6?"#2471a3":"#111")+'">'+d+'</text>'
+  +(rk?'<text x="'+(x+8)+'" y="'+(y+44)+'" font-size="12" fill="#555">'+rokuyo(year,month,d)+'</text>':"")
+  +(hn?'<text x="'+(x+8)+'" y="'+(y+62)+'" font-size="11" fill="#b03a2e">'+hn+'</text>':"");}
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><rect width="100%" height="100%" fill="white"/><text x="10" y="34" font-size="26" font-weight="bold">'+year+'年'+month+'月</text>'+g+'</svg>';
+ download("calendar-"+year+"-"+month+".svg",svg,"image/svg+xml");toast("SVGをダウンロードしました");};
+render();
+</script></body></html>
