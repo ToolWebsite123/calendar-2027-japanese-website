@@ -55,3 +55,9 @@ Root cause: stale cached assets/common.js. _headers gave /assets/* max-age=60480
 Reproduced headless: fresh common.js = finder 10 cards (top 2027-04-29, 95点), myholidays 年間休日数 120日; old common.js (git HEAD~1) injected = 0 cards, "parseDateList is not defined" both pages — exact owner symptom.
 Fix: asset URLs versioned ?v=3 in all 15 HTML (common.js/style.css/qrcode.min.js), SW cache koyomi-v3 + versioned precache + fetch cache:"no-cache" revalidate, _headers assets max-age 86400 must-revalidate, stale-JS guard message+reload button on finder/myholidays. RULE: bump ?v=N + SW cache name on every JS/CSS change.
 Retest: stale-cache simulation (old URL cached, ?v=3 fetched fresh) = finder 10 cards + myholidays 120日, errors 0. Sweep 14 pages x 1280/375 = 28/28 pass, overflow 0, pageerrors 0, SW koyomi-v3 cache created. Not verified: owner Chrome after redeploy (parent to verify live), QR phone scan.
+
+## Redesign v4 sweep (23 Dec 2026)
+- Playwright Chromium desktop1280 + mobile375: 14 pages x2 = 28/28 PASS, overflow 0, console/page errors 0, H1 present.
+- Interactions: 14 tool cards, date click detail, mobile hamburger opens nav, theme toggle dark->light, finder 10 rank cards.
+- Screenshots visually inspected: index-desktop, index-mobile, index-desktop-light, finder-desktop, tools-desktop (hero illustration, gradient, cards render; monthNav hidden bug fixed with [hidden] rule).
+- Not verified: real phone/Safari, physical print.

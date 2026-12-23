@@ -72,3 +72,6 @@ Differentiation research vs benri/happylilac/arachne/teraren/nenrei-hayami/moten
 - family.html 家族カレンダー: editable names (max 5) + contenteditable cells persisted localStorage, 六曜・祝日 column, A4 landscape print.
 - Nav 14 items on all 15 HTML files (incl. 404 absolute links), sitemap 14 URLs, SW cache koyomi-v3 precaches new pages + qrcode lib. Asset URLs versioned ?v=3 — bump ?v=N and SW cache name on every JS/CSS change (stale common.js caused blank finder/myholidays live, 23 Dec).
 Skipped per scope: content/grouping, legal placeholders, analytics, embed/widget code, voice read-out, English/home-country overlay, milestone share card (next candidates). Not verified: real Safari/phone, physical print, QR scan with real phone camera (render verified, decode not verified), LINE/X landing.
+
+## Redesign v4 (23 Dec 2026)
+Owner feedback: structure boring, no images. Full visual redesign: hero with original inline SVG illustration (calendar/torii/sakura/moon), gradient indigo→violet→sakura identity, glass cards, 14 visual tool cards, how-it-works 3 steps, feature highlights, page hero band with icon on every tool page, logo mark, mobile hamburger menu (<=860px), micro-animations with prefers-reduced-motion, light+dark both redesigned, print stays white (hero/tool sections hidden, title kept). Assets v=4, SW cache koyomi-v4.

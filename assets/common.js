@@ -272,3 +272,5 @@ function shareConfigHtml(url){
 document.addEventListener("click",e=>{
  const b=e.target.closest?e.target.closest("[data-copy-url]"):null;if(!b)return;
  copyText(b.getAttribute("data-copy-url")).then(ok=>toast(ok?"リンクをコピーしました":"コピーできませんでした。URLを手動でコピーしてください"));});
+
+document.querySelectorAll("[data-menu-toggle]").forEach(b=>{b.addEventListener("click",()=>{const nav=b.closest(".nav");const open=nav.classList.toggle("open");b.setAttribute("aria-expanded",open);b.textContent=open?"✕ 閉じる":"☰ メニュー";});});
