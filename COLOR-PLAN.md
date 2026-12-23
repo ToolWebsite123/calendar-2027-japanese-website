@@ -25,3 +25,12 @@ primary/link #2E3A96 (white on it 9.71; on white 9.71), border #C9CFEC, chip #E1
 Sunday/holiday #B4232A (6.53), Saturday #1756A9 (7.14), today #FFE9A8 (text 14.04, +outline/underline), selected #DCE1FA.
 Print stylesheet stays white/black. Focus ring: 3px accent outline both themes.
 Contrast ratios computed 23 Dec 2026 (WCAG relative luminance formula).
+
+## User colour-preference research (23 Dec 2026, owner order)
+- Website colour preference: 46% of consumers prefer blue on business websites (Top Design Firms survey, 500 US consumers; reported https://www.icaa.cc/industrynews/2021-08/SET-YOUR-SITES-RIGHT-What-consumers-appreciate-on-business-websites.htm ), followed by green 30%, red 22%.
+- Favourite colour: blue #1 for men 57% / women 35% (Joe Hallock Colour Assignment, 232 respondents, 22 countries, early-2000s; summarised https://colorlib.com/wp/color-psychology-facts/ ). Small sample — indicative only.
+- Trust association: blue 34% (Hallock, via https://www.creativebloq.com/features/how-to-use-colour-to-shape-ux ).
+- Japanese users: Cross Marketing 2024 survey (n=1,100, age 20-69, Japan): favourite colour men #1 blue 34.4%, women #1 pink 33.8% with blue #5 24.0%; blue/black/light-blue/white top for both (https://www.cross-m.co.jp/hubfs/news_release_20240228_1.pdf ). 2025 oshikatsu survey (n=320): favourite colour blue #1 25.0% (https://www.mapion.co.jp/news/release/000000542.000006388-all/ ).
+- Japanese calendar-user specific colour preference data: not verified (no reliable study found).
+- Competitor observation: benri/happylilac/arachne/teraren use light/white backgrounds with blue/red accents; none offers a dark indigo identity — differentiation opportunity while staying in the blue family users prefer.
+Conclusion: evidence supports blue family; deep indigo/navy dark identity kept (assigned family, different from other 4 sites), light indigo-tinted variant retained via toggle for users preferring light.
