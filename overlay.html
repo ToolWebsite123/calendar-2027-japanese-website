@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マイカレンダー（メモ・スタンプ・予定取り込み）｜こよみカレンダー</title><meta name="description" content="日付にメモ・スタンプ・色を付けて印刷できるマイカレンダー。iCal・CSVの予定取り込み対応、データはブラウザ内だけに保存。">
+<link rel="canonical" href="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/overlay">
+<meta property="og:type" content="website"><meta property="og:site_name" content="こよみカレンダー"><meta property="og:title" content="マイカレンダー（メモ・スタンプ・予定取り込み）｜こよみカレンダー"><meta property="og:description" content="日付にメモ・スタンプ・色を付けて印刷できるマイカレンダー。iCal・CSVの予定取り込み対応、データはブラウザ内だけに保存。"><meta property="og:url" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/overlay"><meta property="og:image" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/assets/og.png"><meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="マイカレンダー（メモ・スタンプ・予定取り込み）｜こよみカレンダー"><meta name="twitter:description" content="日付にメモ・スタンプ・色を付けて印刷できるマイカレンダー。iCal・CSVの予定取り込み対応、データはブラウザ内だけに保存。"><meta name="twitter:image" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/assets/og.png">
+<meta name="theme-color" content="#0A0E24"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "マイカレンダー（メモ・スタンプ・予定取り込み）｜こよみカレンダー", "description": "日付にメモ・スタンプ・色を付けて印刷できるマイカレンダー。iCal・CSVの予定取り込み対応、データはブラウザ内だけに保存。", "url": "https://calendar-2027-japanese-website.morecodetranslator.workers.dev/overlay", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "こよみカレンダー", "url": "https://calendar-2027-japanese-website.morecodetranslator.workers.dev/"}}</script>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("cal-theme")==="light"?"light":"dark";</script>
+</head><body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site"><div class="wrap nav"><a class="logo" href="./">こよみ<span>カレンダー</span></a><a class="item" href="./">ホーム</a><a class="item" href="rokuyo">六曜</a><a class="item" href="holidays">祝日</a><a class="item" href="monthly">月間印刷</a><a class="item" href="age">年齢早見表</a><a class="item" href="era">元号変換</a><a class="item" href="countdown">カウントダウン</a><a class="item" href="moon">満月・新月</a><a class="item" href="kichijitsu">吉日</a><a class="item" href="days">日数計算</a><a class="item" href="finder">日取り</a><a class="item" href="myholidays">会社休み・有給</a><a class="item" href="overlay" aria-current=page>マイカレンダー</a><a class="item" href="family">家族カレンダー</a><button type="button" data-theme-toggle aria-label="表示テーマ切替">🌙 ダーク</button></div></header>
+<main class="wrap" id="main">
+<h1>マイカレンダー（メモ・スタンプ・予定取り込み）</h1><p class="lead">日付をタップしてメモ・スタンプ・色を付けられます。お使いのカレンダーのiCal（.ics）やCSVも取り込めます。</p>
+<p><strong>プライバシー：</strong>入力したメモや取り込んだ予定は、このブラウザの中（localStorage）にだけ保存され、サーバーには送信されません。</p>
+<div class="toolbar">
+<div class="group"><button id="prevM" type="button">← 前の月</button><span class="year-title" id="monthTitle"></span><button id="nextM" type="button">次の月 →</button></div>
+<div class="group"><label for="importFile">予定を取り込む（.ics / .csv）</label><input id="importFile" type="file" accept=".ics,.csv,text/calendar,text/csv"></div>
+<button id="printBtn" type="button">印刷する</button>
+<button id="exportBtn" type="button">メモをCSV保存</button>
+<button id="clearBtn" type="button">全部消す</button>
+</div>
+<div id="calBox"></div>
+<section class="detail" id="editor" hidden><h2 id="editTitle">日付を編集</h2>
+<div class="group"><label for="memoInput">メモ</label><input id="memoInput" type="text" placeholder="例：歯医者 15時" style="width:100%"></div>
+<div class="group"><label for="stickerSel">スタンプ</label><select id="stickerSel">
+<option value="">なし</option><option>⭐</option><option>🎂</option><option>🏥</option><option>✈️</option>
+<option>💼</option><option>🏫</option><option>❤️</option><option>🎌</option><option>💰</option><option>🐾</option></select></div>
+<div class="group"><label for="colourSel">色</label><select id="colourSel">
+<option value="">なし</option><option value="pink">ピンク</option><option value="green">グリーン</option>
+<option value="yellow">イエロー</option><option value="blue">ブルー</option></select></div>
+<p><button id="saveBtn" type="button" class="primary">保存する</button>
+<button id="deleteBtn" type="button">この日を消す</button></p></section>
+<p>※iCalはGoogleカレンダーやAppleカレンダーから書き出した.icsファイル、CSVは「日付,予定」の形式に対応しています。取り込みもブラウザの中だけで処理します。</p>
+</main>
+<footer class="site"><div class="wrap">
+<p>祝日データの出典：内閣府「国民の祝日について」、春分・秋分の日は国立天文台「暦要項」に基づく日付を使用しています。六曜は旧暦から計算しています。月齢・満月・新月は概算です。</p>
+<p>運営者：[運営者名]　お問い合わせ：[連絡先]　※公開前に正式な情報を入れてください。</p>
+<p><a href="./">ホーム</a> ・ <a href="rokuyo">六曜</a> ・ <a href="holidays">祝日</a> ・ <a href="monthly">月間印刷</a> ・ <a href="age">年齢早見表</a> ・ <a href="era">元号変換</a> ・ <a href="countdown">カウントダウン</a> ・ <a href="moon">満月・新月</a> ・ <a href="kichijitsu">吉日</a> ・ <a href="days">日数計算</a> ・ <a href="finder">日取り</a> ・ <a href="myholidays">会社休み・有給</a> ・ <a href="overlay">マイカレンダー</a> ・ <a href="family">家族カレンダー</a></p>
+</div></footer>
+<script src="assets/common.js"></script><script>const $=id=>document.getElementById(id);
+const LS="koyomi-overlay-v1";
+let data={};try{data=JSON.parse(localStorage.getItem(LS)||"{}");}catch(e){data={};}
+let year=2027,month=new Date().getMonth()+1,selected=null;
+function save(){localStorage.setItem(LS,JSON.stringify(data));}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function render(){$("monthTitle").textContent=year+"年"+month+"月";
+ $("calBox").innerHTML="<section class='month-card'>"+monthTable(year,month,{showRokuyo:true,showHoliday:true,big:true})+"</section>";
+ document.querySelectorAll("#calBox td[data-date]").forEach(td=>{
+  const k=td.getAttribute("data-date"),item=data[k];
+  if(item){if(item.colour)td.setAttribute("data-colour",item.colour);
+   const btn=td.querySelector(".day");
+   if(item.sticker)btn.insertAdjacentHTML("beforeend","<span class='overlay-sticker'>"+esc(item.sticker)+"</span>");
+   if(item.memo)btn.insertAdjacentHTML("beforeend","<span class='overlay-memo'>"+esc(item.memo)+"</span>");}
+  if(k===selected)td.classList.add("selected");});
+ document.querySelectorAll("#calBox .day").forEach(b=>b.onclick=()=>select(b.getAttribute("data-date")));}
+function select(k){selected=k;const[y,m,d]=k.split("-").map(Number);
+ $("editor").hidden=false;
+ $("editTitle").textContent=y+"年"+m+"月"+d+"日（"+WD[new Date(y,m-1,d).getDay()]+"）六曜："+rokuyo(y,m,d);
+ const item=data[k]||{};$("memoInput").value=item.memo||"";$("stickerSel").value=item.sticker||"";$("colourSel").value=item.colour||"";
+ render();$("memoInput").focus();}
+$("saveBtn").onclick=()=>{if(!selected)return;
+ const item={memo:$("memoInput").value.trim(),sticker:$("stickerSel").value,colour:$("colourSel").value};
+ if(item.memo||item.sticker||item.colour)data[selected]=item;else delete data[selected];
+ save();render();toast("保存しました");};
+$("deleteBtn").onclick=()=>{if(!selected)return;delete data[selected];save();render();toast("消しました");};
+$("prevM").onclick=()=>{month--;if(month<1){month=12;year--;}render();};
+$("nextM").onclick=()=>{month++;if(month>12){month=1;year++;}render();};
+$("printBtn").onclick=()=>window.print();
+$("exportBtn").onclick=()=>{const rows=[["日付","メモ","スタンプ","色"]];
+ Object.keys(data).sort().forEach(k=>rows.push([k,data[k].memo||"",data[k].sticker||"",data[k].colour||""]));
+ download("my-calendar-memo.csv",csvOf(rows),"text/csv;charset=utf-8");};
+$("clearBtn").onclick=()=>{if(confirm("保存したメモ・スタンプ・色を全部消しますか？")){data={};save();render();toast("全部消しました");}};
+$("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
+ f.text().then(text=>{const events=/\.ics$/i.test(f.name)||text.includes("BEGIN:VCALENDAR")?parseICS(text):parseCSVEvents(text,year);
+  let n=0;events.forEach(ev=>{const cur=data[ev.date]||{};
+   cur.memo=cur.memo?cur.memo+" / "+ev.title:ev.title;data[ev.date]=cur;n++;});
+  save();render();toast(n+"件の予定を取り込みました");})
+ .catch(()=>toast("ファイルを読めませんでした"));};
+render();</script></body></html>

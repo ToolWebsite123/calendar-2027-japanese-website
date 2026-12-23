@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日取りファインダー（結婚式・引っ越し・契約）｜こよみカレンダー</title><meta name="description" content="結婚式・引っ越し・契約・お祝いの日取りを六曜・吉日・土日祝で採点し、理由つきでおすすめ日をランキングします。">
+<link rel="canonical" href="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/finder">
+<meta property="og:type" content="website"><meta property="og:site_name" content="こよみカレンダー"><meta property="og:title" content="日取りファインダー（結婚式・引っ越し・契約）｜こよみカレンダー"><meta property="og:description" content="結婚式・引っ越し・契約・お祝いの日取りを六曜・吉日・土日祝で採点し、理由つきでおすすめ日をランキングします。"><meta property="og:url" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/finder"><meta property="og:image" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/assets/og.png"><meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="日取りファインダー（結婚式・引っ越し・契約）｜こよみカレンダー"><meta name="twitter:description" content="結婚式・引っ越し・契約・お祝いの日取りを六曜・吉日・土日祝で採点し、理由つきでおすすめ日をランキングします。"><meta name="twitter:image" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/assets/og.png">
+<meta name="theme-color" content="#0A0E24"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "日取りファインダー（結婚式・引っ越し・契約）｜こよみカレンダー", "description": "結婚式・引っ越し・契約・お祝いの日取りを六曜・吉日・土日祝で採点し、理由つきでおすすめ日をランキングします。", "url": "https://calendar-2027-japanese-website.morecodetranslator.workers.dev/finder", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "こよみカレンダー", "url": "https://calendar-2027-japanese-website.morecodetranslator.workers.dev/"}}</script>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("cal-theme")==="light"?"light":"dark";</script>
+</head><body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site"><div class="wrap nav"><a class="logo" href="./">こよみ<span>カレンダー</span></a><a class="item" href="./">ホーム</a><a class="item" href="rokuyo">六曜</a><a class="item" href="holidays">祝日</a><a class="item" href="monthly">月間印刷</a><a class="item" href="age">年齢早見表</a><a class="item" href="era">元号変換</a><a class="item" href="countdown">カウントダウン</a><a class="item" href="moon">満月・新月</a><a class="item" href="kichijitsu">吉日</a><a class="item" href="days">日数計算</a><a class="item" href="finder" aria-current=page>日取り</a><a class="item" href="myholidays">会社休み・有給</a><a class="item" href="overlay">マイカレンダー</a><a class="item" href="family">家族カレンダー</a><button type="button" data-theme-toggle aria-label="表示テーマ切替">🌙 ダーク</button></div></header>
+<main class="wrap" id="main">
+<h1>日取りファインダー</h1><p class="lead">結婚式・引っ越し・契約・お祝いの日取りを、六曜・吉日・土日祝・都合の悪い日をまとめて採点し、理由つきでランキングします。</p>
+<section class="detail"><h2>条件を選ぶ</h2>
+<div class="toolbar">
+<div class="group"><label for="purpose">目的</label><select id="purpose">
+<option value="wedding">結婚式・入籍</option><option value="moving">引っ越し</option>
+<option value="contract">契約・納車・開店</option><option value="celebration">お祝い・行事</option></select></div>
+<div class="group"><label for="fromM">開始月</label><select id="fromM"></select></div>
+<div class="group"><label for="toM">終了月</label><select id="toM"></select></div>
+<div class="group"><label for="pref">曜日の希望</label><select id="pref">
+<option value="weekend">土日祝がよい</option><option value="any">こだわらない</option>
+<option value="weekday">平日がよい（料金・空き重視）</option></select></div>
+</div>
+<div class="group"><label for="blackout">都合の悪い日（カンマ区切り・任意）</label>
+<input id="blackout" type="text" placeholder="例：2027-05-01, 2027-05-08" style="width:100%"></div>
+<p><button id="runBtn" type="button" class="primary">おすすめ日を探す</button></p>
+<div id="shareBox"></div></section>
+<section><h2>おすすめランキング</h2><div id="results" aria-live="polite"></div></section>
+<section class="detail"><h2>トレードオフ候補</h2><div id="tradeoffs"></div>
+<p>※スコアは六曜・吉日（天赦日・一粒万倍日・寅の日）・土日祝の組み合わせによる目安です。仏滅を避けるかどうかは人それぞれで、気にしない場合は料金や空きの面で有利になることもあります。最終的には会場・業者・参加者の都合を優先してください。</p></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>祝日データの出典：内閣府「国民の祝日について」、春分・秋分の日は国立天文台「暦要項」に基づく日付を使用しています。六曜は旧暦から計算しています。月齢・満月・新月は概算です。</p>
+<p>運営者：[運営者名]　お問い合わせ：[連絡先]　※公開前に正式な情報を入れてください。</p>
+<p><a href="./">ホーム</a> ・ <a href="rokuyo">六曜</a> ・ <a href="holidays">祝日</a> ・ <a href="monthly">月間印刷</a> ・ <a href="age">年齢早見表</a> ・ <a href="era">元号変換</a> ・ <a href="countdown">カウントダウン</a> ・ <a href="moon">満月・新月</a> ・ <a href="kichijitsu">吉日</a> ・ <a href="days">日数計算</a> ・ <a href="finder">日取り</a> ・ <a href="myholidays">会社休み・有給</a> ・ <a href="overlay">マイカレンダー</a> ・ <a href="family">家族カレンダー</a></p>
+</div></footer>
+<script src="assets/qrcode.min.js"></script><script src="assets/common.js"></script><script>const $=id=>document.getElementById(id);
+for(let m=1;m<=12;m++){["fromM","toM"].forEach(id=>{const o=document.createElement("option");o.value=m;o.textContent="2027年"+m+"月";$(id).appendChild(o);});}
+$("fromM").value=4;$("toM").value=6;
+const q=new URLSearchParams(location.search);
+if(q.get("p")&&FINDER_PURPOSES[q.get("p")])$("purpose").value=q.get("p");
+if(q.get("f"))$("fromM").value=q.get("f");if(q.get("t"))$("toM").value=q.get("t");
+if(q.get("w"))$("pref").value=q.get("w");if(q.get("b"))$("blackout").value=q.get("b");
+function fmt(x){return x.y+"年"+x.m+"月"+x.d+"日（"+WD[x.wd]+"）";}
+function card(x,rank){return "<section class='card rank-card'><h3>"+(rank?rank+"位　":"")+fmt(x)+"</h3>"
+ +"<p><span class='score'>"+x.score+"点</span>　六曜："+x.rokuyo+(x.kichi.length?"　★"+x.kichi.join("・"):"")+(x.holiday?"　祝日："+x.holiday:"")+"</p>"
+ +"<ul class='reasons'>"+x.reasons.map(r=>"<li>"+r+"</li>").join("")+"</ul></section>";}
+function run(){let f=+$("fromM").value,t=+$("toM").value;if(f>t){const tmp=f;f=t;t=tmp;$("fromM").value=f;$("toM").value=t;}
+ const blackout=parseDateList($("blackout").value,2027);
+ const r=findDates({year:2027,purpose:$("purpose").value,fromMonth:f,toMonth:t,weekendPref:$("pref").value,blackout,limit:10});
+ $("results").innerHTML="<p>"+FINDER_PURPOSES[$("purpose").value].label+"の候補 "+r.total+" 日から採点しました。</p><div class='cards'>"
+  +r.top.map((x,i)=>card(x,i+1)).join("")+"</div>";
+ const alts=[];
+ if(r.bestWeekend)alts.push(["土日祝で一番よい日",r.bestWeekend]);
+ if(r.bestWeekday)alts.push(["平日で一番よい日（料金・空き重視）",r.bestWeekday]);
+ if(r.bestNonButsumetsu)alts.push(["仏滅を避けた一番よい日",r.bestNonButsumetsu]);
+ $("tradeoffs").innerHTML="<p>"+FINDER_PURPOSES[$("purpose").value].note+"</p><div class='cards'>"
+  +alts.map(a=>"<section class='card'><h3>"+a[0]+"</h3><p><strong>"+fmt(a[1])+"</strong>　"+a[1].score+"点　六曜："+a[1].rokuyo+(a[1].kichi.length?"　★"+a[1].kichi.join("・"):"")+"</p></section>").join("")+"</div>";
+ const params=new URLSearchParams({p:$("purpose").value,f,t,w:$("pref").value});
+ if($("blackout").value.trim())params.set("b",$("blackout").value.trim());
+ const url=location.origin+location.pathname+"?"+params.toString();
+ history.replaceState(null,"",url);
+ $("shareBox").innerHTML=shareConfigHtml(url);}
+$("runBtn").onclick=run;run();</script></body></html>

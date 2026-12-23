@@ -62,3 +62,13 @@ Temporary canonical/OG/sitemap base: https://calendar-2027-japanese-website.more
 - 旧暦 toggle on home (Intl chinese calendar, same source as 六曜; leap month labelled 閏).
 - Static subscription .ics in ics/: holidays-2027 (17), rokuyo-2027 (365), kichijitsu-2027 (89), sekki-2027 (24); subscription URL noted on holidays page (temporary workers.dev URL).
 Skipped per owner scope: content/grouping, legal placeholder invention ([運営者名]/[連絡先] remain), analytics, domain-final SEO/OG per-page images (one shared og.png), 大安 page. Not verified: real Safari/phone, physical print A3/B5, LINE/X share landing (href format only), workers.dev _headers/CSP live (parent deploys).
+
+## Unique features batch (23 Dec 2026, owner approved "g khay")
+Differentiation research vs benri/happylilac/arachne/teraren/nenrei-hayami/motenashio/uic + 知恵袋/Reddit/note. Implemented:
+- finder.html 日取りファインダー: purpose 結婚式/引っ越し/契約・納車・開店/お祝い, month range 2027, weekend preference (土日祝/any/平日料金重視), blackout dates, scoring 六曜+吉日（天赦日+25/一粒万倍日+15/寅の日 purpose-weighted)+土日祝, ranked top 10 with Japanese reasons, trade-off cards (best weekend / best weekday / best non-仏滅) + purpose note (仏滅 discount honesty). No 大安 title/H1/meta targeting.
+- myholidays.html 会社・学校休み＋有給最適化: company/school holiday list input, weekly-off toggles, annual total, 3+ day breaks, 有給1日/2日 bridge ranking, print/CSV/iCal export of breaks.
+- overlay.html マイカレンダー: localStorage-only memo/sticker(emoji)/colour per date, month view, iCal (.ics) + CSV import parsed locally (no upload), print, CSV export, clear-all. Privacy note on page.
+- Share+QR: finder + myholidays encode config in URL params, copy-link button, client-side QR (vendored qrcode-generator 1.4.4 MIT by Kazuhiko Arase, assets/qrcode.min.js, no CDN), config restores from URL.
+- family.html 家族カレンダー: editable names (max 5) + contenteditable cells persisted localStorage, 六曜・祝日 column, A4 landscape print.
+- Nav 14 items on all 15 HTML files (incl. 404 absolute links), sitemap 14 URLs, SW cache koyomi-v2 precaches new pages + qrcode lib.
+Skipped per scope: content/grouping, legal placeholders, analytics, embed/widget code, voice read-out, English/home-country overlay, milestone share card (next candidates). Not verified: real Safari/phone, physical print, QR scan with real phone camera (render verified, decode not verified), LINE/X landing.

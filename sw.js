@@ -1,5 +1,5 @@
-const CACHE="koyomi-v1";
-const ASSETS=["./","rokuyo","holidays","monthly","age","era","countdown","moon","kichijitsu","days","assets/style.css","assets/common.js","assets/icon-192.png","manifest.webmanifest"];
+const CACHE="koyomi-v2";
+const ASSETS=["./","rokuyo","holidays","monthly","age","era","countdown","moon","kichijitsu","days","finder","myholidays","overlay","family","assets/style.css","assets/qrcode.min.js","assets/common.js","assets/icon-192.png","manifest.webmanifest"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;

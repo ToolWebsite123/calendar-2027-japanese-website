@@ -10,7 +10,7 @@
 <script>document.documentElement.dataset.theme=localStorage.getItem("cal-theme")==="light"?"light":"dark";</script>
 </head><body>
 <a class="skip-link" href="#main">本文へスキップ</a>
-<header class="site"><div class="wrap nav"><a class="logo" href="./">こよみ<span>カレンダー</span></a><a class="item" href="./">ホーム</a><a class="item" href="rokuyo">六曜</a><a class="item" href="holidays">祝日</a><a class="item" href="monthly">月間印刷</a><a class="item" href="age">年齢早見表</a><a class="item" href="era">元号変換</a><a class="item" href="countdown">カウントダウン</a><a class="item" href="moon" aria-current=page>満月・新月</a><a class="item" href="kichijitsu">吉日</a><a class="item" href="days">日数計算</a><button type="button" data-theme-toggle aria-label="表示テーマ切替">🌙 ダーク</button></div></header>
+<header class="site"><div class="wrap nav"><a class="logo" href="./">こよみ<span>カレンダー</span></a><a class="item" href="./">ホーム</a><a class="item" href="rokuyo">六曜</a><a class="item" href="holidays">祝日</a><a class="item" href="monthly">月間印刷</a><a class="item" href="age">年齢早見表</a><a class="item" href="era">元号変換</a><a class="item" href="countdown">カウントダウン</a><a class="item" href="moon" aria-current=page>満月・新月</a><a class="item" href="kichijitsu">吉日</a><a class="item" href="days">日数計算</a><a class="item" href="finder">日取り</a><a class="item" href="myholidays">会社休み・有給</a><a class="item" href="overlay">マイカレンダー</a><a class="item" href="family">家族カレンダー</a><button type="button" data-theme-toggle aria-label="表示テーマ切替">🌙 ダーク</button></div></header>
 <main class="wrap" id="main">
 <h1>満月・新月カレンダー</h1><p class="lead">満月と新月の日付を一覧で確認できます。月齢は概算です。</p>
 <div class="toolbar"><div class="group"><button id="prevM" type="button">◀ 前月</button><span class="year-title" id="title"></span><button id="nextM" type="button">翌月 ▶</button></div>
@@ -25,7 +25,7 @@
 <footer class="site"><div class="wrap">
 <p>祝日データの出典：内閣府「国民の祝日について」、春分・秋分の日は国立天文台「暦要項」に基づく日付を使用しています。六曜は旧暦から計算しています。月齢・満月・新月は概算です。</p>
 <p>運営者：[運営者名]　お問い合わせ：[連絡先]　※公開前に正式な情報を入れてください。</p>
-<p><a href="./">ホーム</a> ・ <a href="rokuyo">六曜</a> ・ <a href="holidays">祝日</a> ・ <a href="monthly">月間印刷</a> ・ <a href="age">年齢早見表</a> ・ <a href="era">元号変換</a> ・ <a href="countdown">カウントダウン</a> ・ <a href="moon">満月・新月</a> ・ <a href="kichijitsu">吉日</a> ・ <a href="days">日数計算</a></p>
+<p><a href="./">ホーム</a> ・ <a href="rokuyo">六曜</a> ・ <a href="holidays">祝日</a> ・ <a href="monthly">月間印刷</a> ・ <a href="age">年齢早見表</a> ・ <a href="era">元号変換</a> ・ <a href="countdown">カウントダウン</a> ・ <a href="moon">満月・新月</a> ・ <a href="kichijitsu">吉日</a> ・ <a href="days">日数計算</a> ・ <a href="finder">日取り</a> ・ <a href="myholidays">会社休み・有給</a> ・ <a href="overlay">マイカレンダー</a> ・ <a href="family">家族カレンダー</a></p>
 </div></footer>
 <script src="assets/common.js"></script><script>let year=2027,month=new Date().getMonth()+1;const $=id=>document.getElementById(id);
 [2026,2027,2028].forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y+"年";$("yearSel").appendChild(o);});

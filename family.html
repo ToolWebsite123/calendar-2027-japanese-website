@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家族カレンダー（名前・予定入り印刷）｜こよみカレンダー</title><meta name="description" content="家族の名前と予定を入れて印刷できる2027年家族カレンダー。六曜・祝日つき、A4横向き対応。">
+<link rel="canonical" href="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/family">
+<meta property="og:type" content="website"><meta property="og:site_name" content="こよみカレンダー"><meta property="og:title" content="家族カレンダー（名前・予定入り印刷）｜こよみカレンダー"><meta property="og:description" content="家族の名前と予定を入れて印刷できる2027年家族カレンダー。六曜・祝日つき、A4横向き対応。"><meta property="og:url" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/family"><meta property="og:image" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/assets/og.png"><meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="家族カレンダー（名前・予定入り印刷）｜こよみカレンダー"><meta name="twitter:description" content="家族の名前と予定を入れて印刷できる2027年家族カレンダー。六曜・祝日つき、A4横向き対応。"><meta name="twitter:image" content="https://calendar-2027-japanese-website.morecodetranslator.workers.dev/assets/og.png">
+<meta name="theme-color" content="#0A0E24"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "家族カレンダー（名前・予定入り印刷）｜こよみカレンダー", "description": "家族の名前と予定を入れて印刷できる2027年家族カレンダー。六曜・祝日つき、A4横向き対応。", "url": "https://calendar-2027-japanese-website.morecodetranslator.workers.dev/family", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "こよみカレンダー", "url": "https://calendar-2027-japanese-website.morecodetranslator.workers.dev/"}}</script>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("cal-theme")==="light"?"light":"dark";</script>
+</head><body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site"><div class="wrap nav"><a class="logo" href="./">こよみ<span>カレンダー</span></a><a class="item" href="./">ホーム</a><a class="item" href="rokuyo">六曜</a><a class="item" href="holidays">祝日</a><a class="item" href="monthly">月間印刷</a><a class="item" href="age">年齢早見表</a><a class="item" href="era">元号変換</a><a class="item" href="countdown">カウントダウン</a><a class="item" href="moon">満月・新月</a><a class="item" href="kichijitsu">吉日</a><a class="item" href="days">日数計算</a><a class="item" href="finder">日取り</a><a class="item" href="myholidays">会社休み・有給</a><a class="item" href="overlay">マイカレンダー</a><a class="item" href="family" aria-current=page>家族カレンダー</a><button type="button" data-theme-toggle aria-label="表示テーマ切替">🌙 ダーク</button></div></header>
+<main class="wrap" id="main">
+<h1>家族カレンダー（名前・予定を入れて印刷）</h1><p class="lead">家族の名前と予定を入れて、冷蔵庫に貼れる家族カレンダーを作れます。A4横向き印刷におすすめです。</p>
+<div class="toolbar no-print">
+<div class="group"><label for="famMonth">月</label><select id="famMonth"></select></div>
+<div class="group"><label for="names">名前（カンマ区切り・最大5人）</label>
+<input id="names" type="text" value="お父さん,お母さん,子ども" style="min-width:min(320px,80vw)"></div>
+<button id="buildBtn" type="button" class="primary">表を作る</button>
+<button id="printBtn" type="button">印刷する（A4横）</button>
+</div>
+<p class="no-print">表のセルをタップ／クリックすると予定を書き込めます。書いた内容はこのブラウザの中にだけ保存されます。</p>
+<div id="famBox"></div>
+</main>
+<footer class="site"><div class="wrap">
+<p>祝日データの出典：内閣府「国民の祝日について」、春分・秋分の日は国立天文台「暦要項」に基づく日付を使用しています。六曜は旧暦から計算しています。月齢・満月・新月は概算です。</p>
+<p>運営者：[運営者名]　お問い合わせ：[連絡先]　※公開前に正式な情報を入れてください。</p>
+<p><a href="./">ホーム</a> ・ <a href="rokuyo">六曜</a> ・ <a href="holidays">祝日</a> ・ <a href="monthly">月間印刷</a> ・ <a href="age">年齢早見表</a> ・ <a href="era">元号変換</a> ・ <a href="countdown">カウントダウン</a> ・ <a href="moon">満月・新月</a> ・ <a href="kichijitsu">吉日</a> ・ <a href="days">日数計算</a> ・ <a href="finder">日取り</a> ・ <a href="myholidays">会社休み・有給</a> ・ <a href="overlay">マイカレンダー</a> ・ <a href="family">家族カレンダー</a></p>
+</div></footer>
+<script src="assets/common.js"></script><script>const $=id=>document.getElementById(id);
+const LS="koyomi-family-v1";let store={};try{store=JSON.parse(localStorage.getItem(LS)||"{}");}catch(e){store={};}
+for(let m=1;m<=12;m++){const o=document.createElement("option");o.value=m;o.textContent="2027年"+m+"月";$("famMonth").appendChild(o);}
+$("famMonth").value=new Date().getMonth()+1;
+if(store.names)$("names").value=store.names;
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function build(){const month=+$("famMonth").value;
+ const names=$("names").value.split(/[,、]/).map(s=>s.trim()).filter(Boolean).slice(0,5);
+ if(!names.length)names.push("家族");
+ store.names=$("names").value;localStorage.setItem(LS,JSON.stringify(store));
+ const hol=holidays(2027),days=new Date(2027,month,0).getDate();
+ let h="<h2>2027年"+month+"月　家族カレンダー</h2><table class='family-table'><thead><tr><th style='width:16%'>日付</th>"
+  +names.map(n=>"<th>"+esc(n)+"</th>").join("")+"</tr></thead><tbody>";
+ for(let d=1;d<=days;d++){const wd=new Date(2027,month-1,d).getDay(),k=key(2027,month,d),hn=hol.get(k);
+  const cls=wd===0||hn?"sun":wd===6?"sat":"";
+  h+="<tr><td class='"+cls+"'><strong>"+d+"日（"+WD[wd]+"）</strong> "+rokuyo(2027,month,d)+(hn?"<br>"+hn:"")+"</td>"
+   +names.map((n,i)=>{const id=k+"_"+i;const v=(store.cells||{})[id]||"";
+     return "<td contenteditable='true' data-cell='"+id+"' aria-label='"+d+"日 "+esc(n)+"の予定'>"+esc(v)+"</td>";}).join("")+"</tr>";}
+ $("famBox").innerHTML=h+"</tbody></table>";
+ document.querySelectorAll("[data-cell]").forEach(td=>{
+  td.addEventListener("blur",()=>{store.cells=store.cells||{};
+   store.cells[td.getAttribute("data-cell")]=td.textContent.trim();
+   localStorage.setItem(LS,JSON.stringify(store));});});}
+$("buildBtn").onclick=build;$("famMonth").onchange=build;
+$("printBtn").onclick=()=>{document.body.classList.add("print-land");window.print();
+ setTimeout(()=>document.body.classList.remove("print-land"),500);};
+build();</script></body></html>
