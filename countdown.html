@@ -30,7 +30,8 @@ function fmt(dt){return dt.getFullYear()+"年"+(dt.getMonth()+1)+"月"+dt.getDat
 function daysTo(dt){const t=new Date();t.setHours(0,0,0,0);return Math.round((dt-t)/86400000);}
 function render(){$("yearSel").value=year;const hol=[...holidays(year).entries()].map(([k,n])=>{const[y,m,d]=k.split("-").map(Number);return{dt:new Date(y,m-1,d),n};});
  const today=new Date();today.setHours(0,0,0,0);
- const next=hol.find(h=>h.dt>=today)||hol[0];
+ let next=hol.find(h=>h.dt>=today);
+ if(!next){const nh=[...holidays(year+1).entries()].map(([k,n])=>{const[y,m,d]=k.split("-").map(Number);return{dt:new Date(y,m-1,d),n};});next=nh.find(h=>h.dt>=today)||nh[0];}
  const dd=daysTo(next.dt);
  $("nextBox").innerHTML="<h2>次の祝日</h2><p class='count-big'>"+(dd===0?"今日です":"あと "+dd+" 日")+"</p><p><strong>"+next.n+"</strong>　"+fmt(next.dt)+"</p>"
   +shareHtml("次の祝日「"+next.n+"」"+fmt(next.dt)+"まであと"+dd+"日｜こよみカレンダー");
